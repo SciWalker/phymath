@@ -191,3 +191,56 @@
     });
   });
 </script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="assets/js/jquery.slicknav.js"></script>
+<script>
+  $(document).ready(function() {
+    console.log("Initializing SlickNav");
+    $('#hornav').slicknav({
+      label: '',
+      prependTo: 'body',
+      closedSymbol: '&#9658;',
+      openedSymbol: '&#9660;',
+      brand: '',
+      showChildren: true,
+      init: function() {
+        console.log("SlickNav initialized");
+      }
+    });
+    
+    // Add click handler for dropdown toggles only
+    $(document).on('click', '.slicknav_nav .dropdown-toggle', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var $dropdownMenu = $(this).siblings('.dropdown-menu');
+      $dropdownMenu.slideToggle();
+    });
+
+    // Add click handler for dropdown items
+    $(document).on('click', '.slicknav_nav .dropdown-item', function(e) {
+      // Don't prevent default here to allow navigation
+    });
+  });
+</script>
+
+<style>
+  .slicknav_nav {
+    background-color: #333;
+  }
+
+  .slicknav_nav .dropdown-menu {
+    background-color: #444;
+    padding: 10px 0;
+  }
+
+  .slicknav_nav .dropdown-item {
+    color: #fff !important;
+    padding: 8px 20px;
+  }
+
+  .slicknav_nav .dropdown-item:hover {
+    background-color: #555;
+    text-decoration: none;
+  }
+</style>
