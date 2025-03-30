@@ -20,143 +20,97 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client/1.11.5/oidc-client.min.js"></script>
 <script src="auth.js"></script>
 
-<div id="pre_header" class="visible-lg"></div>
+<!-- Pre-header (visible only on large screens) -->
+<div id="pre_header" class="d-none d-lg-block"></div>
+
+<!-- Main Header -->
 <div id="header" class="container">
-  <div class="row">
-    <!-- Logo -->
-    <div class="logo">
+  <div class="row align-items-center">
+    <!-- Logo Column -->
+    <div class="col-auto">
       <a href="https://www.phymath.com" title="Home">
-        <img src="https://www.phymath.com/assets/img/logo/logo-phymath.jpg" style="width:323px; height:115px;" alt="Logo" />
+        <img src="https://www.phymath.com/assets/img/logo/logo-phymath.jpg" alt="Logo" style="width:323px; height:115px;">
       </a>
     </div>
-    <!-- End Logo -->
-
-    <!-- Top Menu -->
-    <div class="col-md-12 margin-top-30">
-      <div id="hornav" class="pull-right visible-lg">
-        <ul class="nav navbar-nav" style="margin: 0; padding: 0; list-style: none;">
+    <!-- Navigation Column (only visible on large screens) -->
+    <div class="col d-none d-lg-block text-right">
+      <nav id="hornav">
+        <ul class="nav justify-content-end" style="margin:0; padding:0; list-style:none;">
           <!-- Blogs Menu -->
-          <li style="display: inline-block; position: relative; margin-right: 15px;">
-            <span style="font-size: 14px; font-weight: 400;">Blogs</span>
-            <ul>
-              <li><a href="https://phymath.com/List of Physics Articles.php">Physics</a></li>
-              <li><a href="https://phymath.com/Math Articles List.php">Mathematics</a></li>
-              <li><a href="https://phymath.com/technologies.php">Technologies</a></li>
-              <li><a href="https://phymath.com/problems solving.php">Problems Solving</a></li>
-              <li><a href="https://phymath.com/Derivations.php">Derivations of Equations</a></li>
-              <li><a href="https://phymath.com/merchandise/educational_puzzles.php">Educational Puzzles</a></li>
-            </ul>
+          <li class="nav-item dropdown" style="margin-right:15px; position:relative;">
+            <a class="nav-link dropdown-toggle" href="#" id="blogsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size:14px; font-weight:400;">
+              Blogs
+            </a>
+            <div class="dropdown-menu" aria-labelledby="blogsDropdown">
+              <a class="dropdown-item" href="https://phymath.com/List of Physics Articles.php">Physics</a>
+              <a class="dropdown-item" href="https://phymath.com/Math Articles List.php">Mathematics</a>
+              <a class="dropdown-item" href="https://phymath.com/technologies.php">Technologies</a>
+              <a class="dropdown-item" href="https://phymath.com/problems solving.php">Problems Solving</a>
+              <a class="dropdown-item" href="https://phymath.com/Derivations.php">Derivations of Equations</a>
+              <a class="dropdown-item" href="https://phymath.com/merchandise/educational_puzzles.php">Educational Puzzles</a>
+            </div>
           </li>
           <!-- Services Menu -->
-          <li style="display: inline-block; position: relative; margin-right: 15px;">
-            <span style="font-size: 14px; font-weight: 400;">Services</span>
-            <ul>
-              <li><a href="https://phymath.com/Quiz.php">Quizzes</a></li>
-              <li><a href="https://phymath.com/online_tuition.php">Online Tuition</a></li>
-              <li><a href="https://phymath.com/Simulations.php">Simulations</a></li>
-              <li><a href="https://phymath.com/apps.php">Applications</a></li>
-            </ul>
+          <li class="nav-item dropdown" style="margin-right:15px; position:relative;">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size:14px; font-weight:400;">
+              Services
+            </a>
+            <div class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <a class="dropdown-item" href="https://phymath.com/Quiz.php">Quizzes</a>
+              <a class="dropdown-item" href="https://phymath.com/online_tuition.php">Online Tuition</a>
+              <a class="dropdown-item" href="https://phymath.com/Simulations.php">Simulations</a>
+              <a class="dropdown-item" href="https://phymath.com/apps.php">Applications</a>
+            </div>
           </li>
-          <!-- Direct Link -->
-          <li style="display: inline-block; position: relative; margin-right: 15px;">
-            <a href="https://phymath.com/Simulations.php" style="font-size: 14px; font-weight: 400;">Simulations</a>
+          <!-- Direct Link: Simulations -->
+          <li class="nav-item" style="margin-right:15px;">
+            <a class="nav-link" href="https://phymath.com/Simulations.php" style="font-size:14px; font-weight:400;">Simulations</a>
           </li>
           <!-- Downloads Menu -->
-          <li style="display: inline-block; position: relative; margin-right: 15px;">
-            <span style="font-size: 14px; font-weight: 400;">Downloads</span>
-            <ul>
-              <li><a href="https://phymath.com/CIE_past_years.php">CIE A Level Physics Past Years</a></li>
-              <li><a href="https://phymath.com/CIE_maths_past_years.php">CIE A Level Maths Past Years</a></li>
-              <li><a href="https://phymath.com/lecture_notes/notes.php">Physics Notes</a></li>
-            </ul>
+          <li class="nav-item dropdown" style="margin-right:15px; position:relative;">
+            <a class="nav-link dropdown-toggle" href="#" id="downloadsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size:14px; font-weight:400;">
+              Downloads
+            </a>
+            <div class="dropdown-menu" aria-labelledby="downloadsDropdown">
+              <a class="dropdown-item" href="https://phymath.com/CIE_past_years.php">CIE A Level Physics Past Years</a>
+              <a class="dropdown-item" href="https://phymath.com/CIE_maths_past_years.php">CIE A Level Maths Past Years</a>
+              <a class="dropdown-item" href="https://phymath.com/lecture_notes/notes.php">Physics Notes</a>
+            </div>
           </li>
           <!-- Buy Me a Coffee -->
-          <li style="display: inline-block; position: relative; margin-right: 15px;">
-            <div id="bmc-button-container" style="display: inline-block; vertical-align: middle; transform: scale(0.6); transform-origin: right center;">
-              <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="elijahwong" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
+          <li class="nav-item" style="margin-right:15px;">
+            <div id="bmc-button-container" style="display:inline-block; vertical-align:middle; transform: scale(0.6); transform-origin: right center;">
+              <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" 
+                      data-name="bmc-button" data-slug="elijahwong" data-color="#FFDD00" data-emoji="" 
+                      data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" 
+                      data-font-color="#000000" data-coffee-color="#ffffff">
+              </script>
             </div>
           </li>
           <!-- User Account Icon -->
-          <li style="display: inline-block; position: relative;">
-            <div style="display: inline-block; vertical-align: middle;">
-              <button id="userAccountBtn" class="btn" style="background-color: #000; color: white; border-radius: 50%; width: 35px; height: 35px; padding: 0; margin: 0; border: none;" onclick="toggleAccountOptions()">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                  <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
-                </svg>
-              </button>
-              <!-- Account Dropdown -->
-              <div id="accountDropdown" style="display: none; position: absolute; background-color: white; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); z-index: 1000; border-radius: 8px; margin-top: 5px; right: 0; min-width: 180px;">
-                <div style="padding: 12px; text-align: center;">
-                  <button id="signIn" class="btn btn-block" style="margin-bottom: 8px; text-align: left; font-size: 14px; width: 100%;">Sign in</button>
-                  <button id="signUp" class="btn btn-block" style="text-align: left; font-size: 14px; width: 100%;">Create account</button>
-                </div>
+          <li class="nav-item">
+            <button id="userAccountBtn" class="btn" style="background-color:#000; color:#fff; border-radius:50%; width:35px; height:35px; padding:0; margin:0; border:none;" onclick="toggleAccountOptions()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
+              </svg>
+            </button>
+            <!-- Account Dropdown (hidden by default) -->
+            <div id="accountDropdown" class="dropdown-menu" style="display:none; position:absolute; right:0; margin-top:5px; min-width:180px; box-shadow:0 8px 16px rgba(0,0,0,0.2); border-radius:8px;">
+              <div style="padding:12px; text-align:center;">
+                <button id="signIn" class="btn btn-block" style="margin-bottom:8px; text-align:left; font-size:14px; width:100%;">Sign in</button>
+                <button id="signUp" class="btn btn-block" style="text-align:left; font-size:14px; width:100%;">Create account</button>
               </div>
             </div>
           </li>
         </ul>
-      </div>
+      </nav>
     </div>
-    <div class="clear"></div>
-    <!-- End Top Menu -->
   </div>
 </div>
 
+
 <!-- === END HEADER === -->
 
-<!-- Add responsive styles to ensure buttons remain visible -->
-<style>
-  /* Reset and base styles */
-  #hornav ul.nav {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  
-  #hornav ul.nav > li {
-    display: inline-block;
-    position: relative;
-    margin-right: 15px;
-    vertical-align: middle;
-  }
-  
-  #hornav ul.nav > li > a, 
-  #hornav ul.nav > li > span {
-    display: inline-block;
-    padding: 8px 4px;
-    font-size: 14px;
-    font-weight: 400;
-    letter-spacing: 0.2px;
-    white-space: nowrap;
-  }
-  
-  /* Account dropdown styling */
-  #accountDropdown button {
-    background: transparent;
-    border: none;
-    width: 100%;
-    transition: background-color 0.2s;
-  }
-  
-  #accountDropdown button:hover {
-    background-color: #f5f5f5;
-  }
-  
-  /* Mobile responsive fixes */
-  @media (max-width: 991px) {
-    #hornav {
-      display: block !important;
-      text-align: center;
-      width: 100%;
-      float: none;
-    }
-    
-    #hornav ul.nav {
-      display: inline-block;
-      text-align: center;
-      float: none;
-    }
-  }
-</style>
 
 <!-- Add JavaScript for account dropdown -->
 <script>
@@ -210,5 +164,30 @@
         }
       });
     }
+  });
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Existing code for account dropdown (toggleAccountOptions) remains unchanged.
+    // Add event listeners for additional dropdown toggles (e.g., blogs, etc.)
+    var dropdownToggles = document.querySelectorAll('.dropdown-toggle:not(.account-toggle)');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var menu = this.nextElementSibling;
+        if (menu && menu.classList.contains('dropdown-menu')) {
+          menu.classList.toggle('show');
+        }
+      });
+    });
+
+    // Optional: Hide any shown dropdowns when clicking outside
+    document.addEventListener('click', function() {
+      document.querySelectorAll('.dropdown-menu.show').forEach(function(menu) {
+        menu.classList.remove('show');
+      });
+    });
   });
 </script>
