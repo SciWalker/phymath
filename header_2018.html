@@ -225,6 +225,25 @@
 </script>
 
 <style>
+  /* Fix for Chrome/Edge floating items */
+  @supports (-webkit-appearance:none) {
+    .nav-item.dropdown {
+      position: relative;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 1000;
+      min-width: 200px;
+      margin-top: 0;
+      border: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+  }
+
+  /* Existing SlickNav styles */
   .slicknav_nav {
     background-color: #333;
   }
@@ -232,6 +251,9 @@
   .slicknav_nav .dropdown-menu {
     background-color: #444;
     padding: 10px 0;
+    position: static; /* Override absolute positioning for mobile */
+    width: 100%;
+    box-shadow: none;
   }
 
   .slicknav_nav .dropdown-item {
