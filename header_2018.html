@@ -37,8 +37,10 @@
       <nav id="hornav">
         <ul class="nav justify-content-end" style="margin:0; padding:0; list-style:none;">
           <!-- Blogs Menu -->
-          <li class="nav-item dropdown" style="margin-right:15px; position:relative;">
-            <a class="nav-link dropdown-toggle" href="#" id="blogsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size:14px; font-weight:400;">
+          <li class="nav-item dropdown" style="margin-right:15px;">
+            <a class="nav-link dropdown-toggle" href="#" id="blogsDropdown" role="button"
+               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+               style="font-size:14px; font-weight:400;">
               Blogs
             </a>
             <div class="dropdown-menu" aria-labelledby="blogsDropdown">
@@ -51,8 +53,10 @@
             </div>
           </li>
           <!-- Services Menu -->
-          <li class="nav-item dropdown" style="margin-right:15px; position:relative;">
-            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size:14px; font-weight:400;">
+          <li class="nav-item dropdown" style="margin-right:15px;">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+               style="font-size:14px; font-weight:400;">
               Services
             </a>
             <div class="dropdown-menu" aria-labelledby="servicesDropdown">
@@ -67,8 +71,10 @@
             <a class="nav-link" href="https://phymath.com/Simulations.php" style="font-size:14px; font-weight:400;">Simulations</a>
           </li>
           <!-- Downloads Menu -->
-          <li class="nav-item dropdown" style="margin-right:15px; position:relative;">
-            <a class="nav-link dropdown-toggle" href="#" id="downloadsDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="font-size:14px; font-weight:400;">
+          <li class="nav-item dropdown" style="margin-right:15px;">
+            <a class="nav-link dropdown-toggle" href="#" id="downloadsDropdown" role="button"
+               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
+               style="font-size:14px; font-weight:400;">
               Downloads
             </a>
             <div class="dropdown-menu" aria-labelledby="downloadsDropdown">
@@ -80,25 +86,37 @@
           <!-- Buy Me a Coffee -->
           <li class="nav-item" style="margin-right:15px;">
             <div id="bmc-button-container" style="display:inline-block; vertical-align:middle; transform: scale(0.6); transform-origin: right center;">
-              <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" 
-                      data-name="bmc-button" data-slug="elijahwong" data-color="#FFDD00" data-emoji="" 
-                      data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" 
-                      data-font-color="#000000" data-coffee-color="#ffffff">
+              <script type="text/javascript"
+                      src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
+                      data-name="bmc-button" data-slug="elijahwong" data-color="#FFDD00"
+                      data-emoji="" data-font="Cookie" data-text="Buy me a coffee"
+                      data-outline-color="#000000" data-font-color="#000000"
+                      data-coffee-color="#ffffff">
               </script>
             </div>
           </li>
           <!-- User Account Icon -->
-          <li class="nav-item">
-            <button id="userAccountBtn" class="btn" style="background-color:#000; color:#fff; border-radius:50%; width:35px; height:35px; padding:0; margin:0; border:none;" onclick="toggleAccountOptions()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+          <li class="nav-item dropdown" style="position:relative;">
+            <button id="userAccountBtn" class="btn"
+                    style="background-color:#000; color:#fff; border-radius:50%; width:35px; height:35px; padding:0; margin:0; border:none;"
+                    onclick="toggleAccountOptions()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                   fill="currentColor" viewBox="0 0 16 16">
                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
               </svg>
             </button>
             <!-- Account Dropdown (hidden by default) -->
-            <div id="accountDropdown" class="dropdown-menu" style="display:none; position:absolute; right:0; margin-top:5px; min-width:180px; box-shadow:0 8px 16px rgba(0,0,0,0.2); border-radius:8px;">
+            <div id="accountDropdown" class="dropdown-menu"
+                 style="display:none; position:absolute; right:0; margin-top:5px; min-width:180px; box-shadow:0 8px 16px rgba(0,0,0,0.2); border-radius:8px;">
               <div style="padding:12px; text-align:center;">
-                <button id="signIn" class="btn btn-block" style="margin-bottom:8px; text-align:left; font-size:14px; width:100%;">Sign in</button>
-                <button id="signUp" class="btn btn-block" style="text-align:left; font-size:14px; width:100%;">Create account</button>
+                <button id="signIn" class="btn btn-block"
+                        style="margin-bottom:8px; text-align:left; font-size:14px; width:100%;">
+                  Sign in
+                </button>
+                <button id="signUp" class="btn btn-block"
+                        style="text-align:left; font-size:14px; width:100%;">
+                  Create account
+                </button>
               </div>
             </div>
           </li>
@@ -108,9 +126,7 @@
   </div>
 </div>
 
-
 <!-- === END HEADER === -->
-
 
 <!-- Add JavaScript for account dropdown -->
 <script>
@@ -164,34 +180,37 @@
         }
       });
     }
-  });
-</script>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Existing code for account dropdown (toggleAccountOptions) remains unchanged.
-    // Add event listeners for additional dropdown toggles (e.g., blogs, etc.)
-    var dropdownToggles = document.querySelectorAll('.dropdown-toggle:not(.account-toggle)');
+    // Dropdown toggling for nav items (override default if no Bootstrap JS)
+    var dropdownToggles = document.querySelectorAll('.dropdown-toggle');
     dropdownToggles.forEach(function(toggle) {
       toggle.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        var menu = this.nextElementSibling;
+        // Close all other open .dropdown-menu
+        document.querySelectorAll('.dropdown-menu.show').forEach(function(openMenu) {
+          openMenu.classList.remove('show');
+        });
+        // Toggle this one
+        var menu = toggle.nextElementSibling;
         if (menu && menu.classList.contains('dropdown-menu')) {
           menu.classList.toggle('show');
         }
       });
     });
 
-    // Optional: Hide any shown dropdowns when clicking outside
-    document.addEventListener('click', function() {
-      document.querySelectorAll('.dropdown-menu.show').forEach(function(menu) {
-        menu.classList.remove('show');
-      });
+    // Close any open dropdown if user clicks outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-item.dropdown')) {
+        document.querySelectorAll('.dropdown-menu.show').forEach(function(openMenu) {
+          openMenu.classList.remove('show');
+        });
+      }
     });
   });
 </script>
 
+<!-- SlickNav + jQuery -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script type="text/javascript" src="assets/js/jquery.slicknav.js"></script>
 <script>
@@ -208,59 +227,56 @@
         console.log("SlickNav initialized");
       }
     });
-    
-    // Add click handler for dropdown toggles only
+
+    // For SlickNav submenus: toggle .show class on click
     $(document).on('click', '.slicknav_nav .dropdown-toggle', function(e) {
       e.preventDefault();
       e.stopPropagation();
-      var $dropdownMenu = $(this).siblings('.dropdown-menu');
-      $dropdownMenu.slideToggle();
-    });
-
-    // Add click handler for dropdown items
-    $(document).on('click', '.slicknav_nav .dropdown-item', function(e) {
-      // Don't prevent default here to allow navigation
+      var $menu = $(this).next('.dropdown-menu');
+      if ($menu.length) {
+        $menu.toggleClass('show');
+      }
     });
   });
 </script>
 
+<!-- CSS to fix "floating" and anchor submenus correctly -->
 <style>
-  /* Fix for Chrome/Edge floating items */
-  @supports (-webkit-appearance:none) {
-    .nav-item.dropdown {
-      position: relative;
-    }
-    
-    .dropdown-menu {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      z-index: 1000;
-      min-width: 200px;
-      margin-top: 0;
-      border: none;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
+  /* Force each .dropdown to anchor its submenu */
+  .nav-item.dropdown,
+  .nav-item.dropdown.show {
+    position: relative;
   }
 
-  /* Existing SlickNav styles */
+  /* Default hidden state */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    z-index: 1000;
+  }
+
+  /* Show the dropdown menu if it has .show */
+  .dropdown-menu.show {
+    display: block;
+  }
+
+  /* SlickNav styling for submenus */
   .slicknav_nav {
     background-color: #333;
   }
-
   .slicknav_nav .dropdown-menu {
     background-color: #444;
     padding: 10px 0;
-    position: static; /* Override absolute positioning for mobile */
-    width: 100%;
-    box-shadow: none;
   }
-
   .slicknav_nav .dropdown-item {
     color: #fff !important;
     padding: 8px 20px;
   }
-
   .slicknav_nav .dropdown-item:hover {
     background-color: #555;
     text-decoration: none;
