@@ -1,4 +1,3 @@
-<!-- === BEGIN HEADER === -->
 <!DOCTYPE html>
 <!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
 <!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
@@ -16,41 +15,32 @@
   <!-- Favicon -->
   <link href="favicon.html" rel="shortcut icon">
   <!-- Bootstrap Core CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/bootstrap.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.phymath.com/assets/css/bootstrap.css">
   <!-- Template CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/animate.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/font-awesome.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/nexus.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/responsive.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/custom.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.phymath.com/assets/css/animate.css">
+  <link rel="stylesheet" href="https://www.phymath.com/assets/css/font-awesome.css">
+  <link rel="stylesheet" href="https://www.phymath.com/assets/css/nexus.css">
+  <link rel="stylesheet" href="https://www.phymath.com/assets/css/responsive.css">
+  <link rel="stylesheet" href="https://www.phymath.com/assets/css/custom.css">
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css?family=Lato:400,300" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css">
 
-  <!-- Include oidc-client-ts library -->
-  <script src="https://unpkg.com/oidc-client-ts@2.0.0/dist/oidc-client-ts.min.js"></script>
-  <!-- Include auth.js for Cognito configuration -->
+  <!-- Include oidc-client library and auth.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client/1.11.5/oidc-client.min.js"></script>
   <script src="auth.js"></script>
 </head>
 <body>
   <?php include("header_2018.html"); ?>
-  <!-- === END HEADER === -->
-
-  <!-- Sign-Up/Sign-In Button -->
-  <div class="container">
-    <div class="row margin-top-30">
-      <div class="col-md-12 text-center">
-        <button id="signIn">Sign In / Sign Up</button>
-      </div>
-    </div>
-  </div>
 
   <!-- === BEGIN CONTENT === -->
   <div id="content" class="container">
     <div class="row margin-top-30">
       <div class="col-md-12 text-center">
         <h2 class="text-center">PhyMath: Physics and Mathematics Resources</h2>
-        <p class="text-center">"To myself I am only a child playing on the beach, while vast oceans of truth lie undiscovered before me." ~ Isaac Newton</p>
+        <p class="text-center">
+          "To myself I am only a child playing on the beach, while vast oceans of truth lie undiscovered before me." ~ Isaac Newton
+        </p>
       </div>
     </div>
     
@@ -62,20 +52,24 @@
           <li data-target="#carousel-example" data-slide-to="0" class="active"></li>
           <li data-target="#carousel-example" data-slide-to="1"></li>
         </ol>
-        <!-- End Carousel Indicators -->
         <!-- Carousel Images -->
         <div class="carousel-inner">
           <div class="item">
-            <a href="https://phymath.com/Simulations.php"><img src="https://www.phymath.com/assets/img/TopImage/simulations.png"></a>
+            <a href="https://phymath.com/Simulations.php">
+              <img src="https://www.phymath.com/assets/img/TopImage/simulations.png" alt="Simulations">
+            </a>
           </div>
           <div class="item active">
-            <a href="https://phymath.com/apps.php"><img src="https://www.phymath.com/assets/img/TopImage/tryout apps.png"></a>
+            <a href="https://phymath.com/apps.php">
+              <img src="https://www.phymath.com/assets/img/TopImage/tryout apps.png" alt="Applications">
+            </a>
           </div>
           <div class="item">
-            <a href="https://phymath.com/Quiz.php"><img src="https://www.phymath.com/assets/img/TopImage/quizzes.png"></a>
+            <a href="https://phymath.com/Quiz.php">
+              <img src="https://www.phymath.com/assets/img/TopImage/quizzes.png" alt="Quizzes">
+            </a>
           </div>
         </div>
-        <!-- End Carousel Images -->
         <!-- Carousel Controls -->
         <a class="left carousel-control" href="#carousel-example" data-slide="prev">
           <span class="glyphicon glyphicon-chevron-left"></span>
@@ -83,23 +77,21 @@
         <a class="right carousel-control" href="#carousel-example" data-slide="next">
           <span class="glyphicon glyphicon-chevron-right"></span>
         </a>
-        <!-- End Carousel Controls -->
       </div>
-      <!-- End Carousel Slideshow -->
     </div>
 
-    <!-- Rest of the content remains unchanged -->
+    <!-- Additional Content -->
     <div class="row margin-vert-30">
       <!-- Main Text -->
       <div class="col-md-9">
         <h2>What We Do</h2>
-        <p>We write informative articles about physics and mathematics. Besides that, we also provide physics/mathematics simulations for enhancing students' learning experience.</p>
+        <p>
+          We write informative articles about physics and mathematics. Besides that, we also provide physics/mathematics simulations for enhancing students' learning experience.
+        </p>
         <a class="btn btn-default" href="http://phymath.com/Contact.php">
-          Read More
-          <i class="fa-chevron-right"></i>
+          Read More <i class="fa-chevron-right"></i>
         </a>
       </div>
-      <!-- End Main Text -->
       <!-- Side Column -->
       <div class="col-md-3">
         <h3 class="margin-bottom-10">Interesting Facts</h3>
@@ -118,81 +110,82 @@
           </li>
         </ul>
       </div>
-      <!-- End Side Column -->
     </div>
 
     <div class="row">
-      <!-- Portfolio -->
-      <!-- Portfolio Item -->
+      <!-- Portfolio Items -->
       <div class="portfolio-item col-sm-4 animate fadeIn">
         <div class="image-hover">
           <a href="http://www.phymath.com/Mathematics Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">
             <figure>
-              <img src="Mathematics Articles/2019/hopf.png" alt="image1">
+              <img src="Mathematics Articles/2019/hopf.png" alt="Stereographic Projections">
               <div class="overlay">
                 <a class="expand" href="http://www.phymath.com/Mathematics Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">Image Link</a>
               </div>
             </figure>
             <h3 class="margin-top-20">Stereographic Projections of Hopf Fibration</h3>
-            <p class="margin-top-10 margin-bottom-20">How to visualize the 4 dimensional space using Hopf fibration and geometric projection</p>
+            <p class="margin-top-10 margin-bottom-20">
+              How to visualize the 4 dimensional space using Hopf fibration and geometric projection.
+            </p>
             <div class="btn btn-default">
               <a class="info" href="http://www.phymath.com/Mathematics Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">Read more</a>
             </div>
           </a>
         </div>
       </div>
-      <!-- //Portfolio Item// -->
-      <!-- Portfolio Item -->
+      <!-- Second Portfolio Item -->
       <div class="portfolio-item col-sm-4 animate fadeIn">
         <div class="image-hover">
           <a href="http://www.phymath.com/Physics%20Articles/2018/Konigsberg/Konigsberg%20bridges.php">
             <figure>
-              <img src="Physics Articles/2018/Konigsberg/figure 2.jpg" alt="image2">
+              <img src="Physics Articles/2018/Konigsberg/figure 2.jpg" alt="Konigsberg Bridges">
               <div class="overlay">
                 <a class="expand" href="http://www.phymath.com/Physics%20Articles/2018/Konigsberg/Konigsberg%20bridges.php">Image Link</a>
               </div>
             </figure>
             <h3 class="margin-top-20">Seven Konigsberg Bridges</h3>
-            <p class="margin-top-10 margin-bottom-20">How Leonhard Euler solved the puzzle of the seven Konigsberg Bridges.</p>
+            <p class="margin-top-10 margin-bottom-20">
+              How Leonhard Euler solved the puzzle of the seven Konigsberg Bridges.
+            </p>
             <div class="btn btn-default">
               <a class="info" href="http://www.phymath.com/Physics%20Articles/2018/Konigsberg/Konigsberg%20bridges.php">Read more</a>
             </div>
           </a>
         </div>
       </div>
-      <!-- //Portfolio Item// -->
-      <!-- Portfolio Item -->
+      <!-- Third Portfolio Item -->
       <div class="portfolio-item col-sm-4 animate fadeIn">
         <div class="image-hover">
           <a href="http://www.phymath.com/why-does-astronaut-move-in-slow-motion-on-the-moon.php">
             <figure>
-              <img src="assets/img/TopImage/astronautonmoon.gif" alt="image1">
+              <img src="assets/img/TopImage/astronautonmoon.gif" alt="Astronaut on Moon">
               <div class="overlay">
                 <a class="expand" href="http://www.phymath.com/why-does-astronaut-move-in-slow-motion-on-the-moon.php">Image Link</a>
               </div>
             </figure>
             <h3 class="margin-top-20">Different Gravitational Constant - Effects on Motion</h3>
-            <p class="margin-top-10 margin-bottom-20">How does having lower gravitational constant on the motion affect astronauts' movement.</p>
+            <p class="margin-top-10 margin-bottom-20">
+              How does having lower gravitational constant on the motion affect astronauts' movement.
+            </p>
             <div class="btn btn-default">
               <a class="info" href="http://www.phymath.com/why-does-astronaut-move-in-slow-motion-on-the-moon.php">Read more</a>
             </div>
           </a>
         </div>
       </div>
-      <!-- //Portfolio Item// -->
-      <!-- End Portfolio -->
     </div>
     <div>
       <h2 class="text-center margin-top-10">Aristotle</h2>
-      <p class="text-center margin-bottom-30"><i>"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</i></p>
+      <p class="text-center margin-bottom-30">
+        <i>"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</i>
+      </p>
     </div>
   </div>
   <!-- === END CONTENT === -->
 
-  <!-- === BEGIN FOOTER === -->
   <?php include("footer_2018.html"); ?>
 
-  <!-- JS -->
+  <!-- JS Files -->
   <script type="text/javascript" src="assets/js/jquery.min.js"></script>
   <script type="text/javascript" src="assets/js/bootstrap.min.js"></script>
   <script type="text/javascript" src="assets/js/scripts.js"></script>
@@ -208,10 +201,18 @@
 
   <!-- Sign-In Script -->
   <script>
-    document.getElementById("signIn").addEventListener("click", function() {
-      userManager.signinRedirect();
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.location.href.indexOf('code=') !== -1) {
+        console.log('Authorization code detected, handling callback');
+        if (typeof userManager !== 'undefined') {
+          userManager.signinRedirectCallback().then(function(user) {
+            console.log('Successfully signed in:', user);
+          }).catch(function(error) {
+            console.error('Error during callback processing:', error);
+          });
+        }
+      }
     });
   </script>
 </body>
 </html>
-<!-- === END FOOTER === -->

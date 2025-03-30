@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html>
-<head>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5RQGZZVX2"></script>
 <script>
@@ -11,10 +8,10 @@
 </script>
 <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({
-          google_ad_client: "ca-pub-8733815049329161",
-          enable_page_level_ads: true
-     });
+  (adsbygoogle = window.adsbygoogle || []).push({
+      google_ad_client: "ca-pub-8733815049329161",
+      enable_page_level_ads: true
+  });
 </script>
 <!-- Add Font Awesome 5 for icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -22,201 +19,196 @@
 <!-- Include OIDC client library and auth.js for authentication across all pages -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client/1.11.5/oidc-client.min.js"></script>
 <script src="auth.js"></script>
-</head>
-<body>
 
 <div id="pre_header" class="visible-lg"></div>
 <div id="header" class="container">
-    <div class="row">
-        <!-- Logo -->
-        <div class="logo">
-            <a href="https://www.phymath.com" title="Home">
-                <img src="https://www.phymath.com/assets/img/logo/logo-phymath.jpg" style="width:323px ;height: 115px;" alt="Logo" />
-            </a>
-        </div>
-        <!-- End Logo -->
-
-        <!-- Top Menu -->
-        <div class="col-md-12 margin-top-30">
-            <div id="hornav" class="pull-right visible-lg">
-                <ul class="nav navbar-nav" style="margin: 0; padding: 0; list-style: none;">
-                    <!-- Main navigation items -->
-                    <li style="display: inline-block; position: relative; margin-right: 15px;"><span style="font-size: 14px; font-weight: 400;">Blogs</span>
-                        <ul>
-                            <li><a href="https://phymath.com/List of Physics Articles.php">Physics</a></li>
-                            <li><a href="https://phymath.com/Math Articles List.php">Mathematics</a></li>
-                            <li><a href="https://phymath.com/technologies.php">Technologies</a></li>
-                            <li><a href="https://phymath.com/problems solving.php">Problems Solving</a></li>
-                            <li><a href="https://phymath.com/Derivations.php">Derivations of Equations</a></li>
-							<li><a href="https://phymath.com/merchandise/educational_puzzles.php">Educational Puzzles</a></li>
-                        </ul>
-                    </li>
-                    <li style="display: inline-block; position: relative; margin-right: 15px;"><span style="font-size: 14px; font-weight: 400;">Services</span>
-                        <ul>
-                            <li><a href="https://phymath.com/Quiz.php">Quizzes</a></li>
-                            <li><a href="https://phymath.com/online_tuition.php">Online Tuition</a></li>
-                            <li><a href="https://phymath.com/Simulations.php">Simulations</a></li>
-                            <li><a href="https://phymath.com/apps.php">Applications</a></li>
-                        </ul>
-                    </li>
-                    <li style="display: inline-block; position: relative; margin-right: 15px;"><a href="https://phymath.com/Simulations.php" style="font-size: 14px; font-weight: 400;">Simulations</a></li>
-                    <li style="display: inline-block; position: relative; margin-right: 15px;"><span style="font-size: 14px; font-weight: 400;">Downloads</span>
-                        <ul>
-                            <li><a href="https://phymath.com/CIE_past_years.php">CIE A Level Physics Past Years</a></li>
-                            <li><a href="https://phymath.com/CIE_maths_past_years.php">CIE A Level Maths Past Years</a></li>
-                            <li><a href="https://phymath.com/lecture_notes/notes.php">Physics Notes</a></li>
-                        </ul>
-                    </li>
-                    <!-- Buy me a coffee button -->
-                    <li style="display: inline-block; position: relative; margin-right: 15px;">
-                        <div id="bmc-button-container" style="display: inline-block; vertical-align: middle; transform: scale(0.6); transform-origin: right center;">
-                            <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="elijahwong" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
-                        </div>
-                    </li>
-                    <!-- User account icon -->
-                    <li style="display: inline-block; position: relative;">
-                        <div style="display: inline-block; vertical-align: middle;">
-                            <button id="userAccountBtn" class="btn" style="background-color: #000; color: white; border-radius: 50%; width: 35px; height: 35px; padding: 0; margin: 0; border: none;" onclick="toggleAccountOptions()">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
-                                </svg>
-                            </button>
-                            <!-- Hidden dropdown for account options -->
-                            <div id="accountDropdown" style="display: none; position: absolute; background-color: white; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 1000; border-radius: 8px; margin-top: 5px; right: 0; min-width: 180px;">
-                                <div style="padding: 12px; text-align: center;">
-                                    <button id="signIn" class="btn btn-block" style="margin-bottom: 8px; text-align: left; font-size: 14px; width: 100%;">
-                                        Sign in
-                                    </button>
-                                    <button id="signUp" class="btn btn-block" style="text-align: left; font-size: 14px; width: 100%;">
-                                        Create account
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="clear"></div>
-        <!-- End Top Menu -->
+  <div class="row">
+    <!-- Logo -->
+    <div class="logo">
+      <a href="https://www.phymath.com" title="Home">
+        <img src="https://www.phymath.com/assets/img/logo/logo-phymath.jpg" style="width:323px; height:115px;" alt="Logo" />
+      </a>
     </div>
+    <!-- End Logo -->
+
+    <!-- Top Menu -->
+    <div class="col-md-12 margin-top-30">
+      <div id="hornav" class="pull-right visible-lg">
+        <ul class="nav navbar-nav" style="margin: 0; padding: 0; list-style: none;">
+          <!-- Blogs Menu -->
+          <li style="display: inline-block; position: relative; margin-right: 15px;">
+            <span style="font-size: 14px; font-weight: 400;">Blogs</span>
+            <ul>
+              <li><a href="https://phymath.com/List of Physics Articles.php">Physics</a></li>
+              <li><a href="https://phymath.com/Math Articles List.php">Mathematics</a></li>
+              <li><a href="https://phymath.com/technologies.php">Technologies</a></li>
+              <li><a href="https://phymath.com/problems solving.php">Problems Solving</a></li>
+              <li><a href="https://phymath.com/Derivations.php">Derivations of Equations</a></li>
+              <li><a href="https://phymath.com/merchandise/educational_puzzles.php">Educational Puzzles</a></li>
+            </ul>
+          </li>
+          <!-- Services Menu -->
+          <li style="display: inline-block; position: relative; margin-right: 15px;">
+            <span style="font-size: 14px; font-weight: 400;">Services</span>
+            <ul>
+              <li><a href="https://phymath.com/Quiz.php">Quizzes</a></li>
+              <li><a href="https://phymath.com/online_tuition.php">Online Tuition</a></li>
+              <li><a href="https://phymath.com/Simulations.php">Simulations</a></li>
+              <li><a href="https://phymath.com/apps.php">Applications</a></li>
+            </ul>
+          </li>
+          <!-- Direct Link -->
+          <li style="display: inline-block; position: relative; margin-right: 15px;">
+            <a href="https://phymath.com/Simulations.php" style="font-size: 14px; font-weight: 400;">Simulations</a>
+          </li>
+          <!-- Downloads Menu -->
+          <li style="display: inline-block; position: relative; margin-right: 15px;">
+            <span style="font-size: 14px; font-weight: 400;">Downloads</span>
+            <ul>
+              <li><a href="https://phymath.com/CIE_past_years.php">CIE A Level Physics Past Years</a></li>
+              <li><a href="https://phymath.com/CIE_maths_past_years.php">CIE A Level Maths Past Years</a></li>
+              <li><a href="https://phymath.com/lecture_notes/notes.php">Physics Notes</a></li>
+            </ul>
+          </li>
+          <!-- Buy Me a Coffee -->
+          <li style="display: inline-block; position: relative; margin-right: 15px;">
+            <div id="bmc-button-container" style="display: inline-block; vertical-align: middle; transform: scale(0.6); transform-origin: right center;">
+              <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="elijahwong" data-color="#FFDD00" data-emoji="" data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff"></script>
+            </div>
+          </li>
+          <!-- User Account Icon -->
+          <li style="display: inline-block; position: relative;">
+            <div style="display: inline-block; vertical-align: middle;">
+              <button id="userAccountBtn" class="btn" style="background-color: #000; color: white; border-radius: 50%; width: 35px; height: 35px; padding: 0; margin: 0; border: none;" onclick="toggleAccountOptions()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                  <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/>
+                </svg>
+              </button>
+              <!-- Account Dropdown -->
+              <div id="accountDropdown" style="display: none; position: absolute; background-color: white; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); z-index: 1000; border-radius: 8px; margin-top: 5px; right: 0; min-width: 180px;">
+                <div style="padding: 12px; text-align: center;">
+                  <button id="signIn" class="btn btn-block" style="margin-bottom: 8px; text-align: left; font-size: 14px; width: 100%;">Sign in</button>
+                  <button id="signUp" class="btn btn-block" style="text-align: left; font-size: 14px; width: 100%;">Create account</button>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="clear"></div>
+    <!-- End Top Menu -->
+  </div>
 </div>
 
 <!-- === END HEADER === -->
 
 <!-- Add responsive styles to ensure buttons remain visible -->
 <style>
-    /* Reset and base styles */
+  /* Reset and base styles */
+  #hornav ul.nav {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  
+  #hornav ul.nav > li {
+    display: inline-block;
+    position: relative;
+    margin-right: 15px;
+    vertical-align: middle;
+  }
+  
+  #hornav ul.nav > li > a, 
+  #hornav ul.nav > li > span {
+    display: inline-block;
+    padding: 8px 4px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  
+  /* Account dropdown styling */
+  #accountDropdown button {
+    background: transparent;
+    border: none;
+    width: 100%;
+    transition: background-color 0.2s;
+  }
+  
+  #accountDropdown button:hover {
+    background-color: #f5f5f5;
+  }
+  
+  /* Mobile responsive fixes */
+  @media (max-width: 991px) {
+    #hornav {
+      display: block !important;
+      text-align: center;
+      width: 100%;
+      float: none;
+    }
+    
     #hornav ul.nav {
-        margin: 0;
-        padding: 0;
-        list-style: none;
+      display: inline-block;
+      text-align: center;
+      float: none;
     }
-    
-    #hornav ul.nav > li {
-        display: inline-block;
-        position: relative;
-        margin-right: 15px;
-        vertical-align: middle;
-    }
-    
-    #hornav ul.nav > li > a, 
-    #hornav ul.nav > li > span {
-        display: inline-block;
-        padding: 8px 4px;
-        font-size: 14px;
-        font-weight: 400;
-        letter-spacing: 0.2px;
-        white-space: nowrap;
-    }
-    
-    /* Account dropdown styling */
-    #accountDropdown button {
-        background: transparent;
-        border: none;
-        width: 100%;
-        transition: background-color 0.2s;
-    }
-    
-    #accountDropdown button:hover {
-        background-color: #f5f5f5;
-    }
-    
-    /* Mobile responsive fixes */
-    @media (max-width: 991px) {
-        #hornav {
-            display: block !important;
-            text-align: center;
-            width: 100%;
-            float: none;
-        }
-        
-        #hornav ul.nav {
-            display: inline-block;
-            text-align: center;
-            float: none;
-        }
-    }
+  }
 </style>
 
 <!-- Add JavaScript for account dropdown -->
 <script>
-    function toggleAccountOptions() {
-        var dropdown = document.getElementById("accountDropdown");
-        if (dropdown.style.display === "none" || dropdown.style.display === "") {
-            dropdown.style.display = "block";
-        } else {
-            dropdown.style.display = "none";
-        }
+  function toggleAccountOptions() {
+    var dropdown = document.getElementById("accountDropdown");
+    if (dropdown.style.display === "none" || dropdown.style.display === "") {
+      dropdown.style.display = "block";
+    } else {
+      dropdown.style.display = "none";
     }
-    
-    // Close dropdown when clicking outside
-    window.onclick = function(event) {
-        if (!event.target.matches('#userAccountBtn') && !event.target.closest('#userAccountBtn')) {
-            var dropdown = document.getElementById("accountDropdown");
-            if (dropdown.style.display === "block") {
-                dropdown.style.display = "none";
-            }
-        }
+  }
+  
+  // Close dropdown when clicking outside
+  window.onclick = function(event) {
+    if (!event.target.matches('#userAccountBtn') && !event.target.closest('#userAccountBtn')) {
+      var dropdown = document.getElementById("accountDropdown");
+      if (dropdown.style.display === "block") {
+        dropdown.style.display = "none";
+      }
     }
+  }
 </script>
 
 <!-- Authentication Script -->
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Set up sign-in button
-        if (document.getElementById("signIn")) {
-            document.getElementById("signIn").addEventListener("click", function() {
-                console.log('Sign-in button clicked');
-                if (typeof userManager !== 'undefined') {
-                    console.log('Initiating sign-in redirect...');
-                    userManager.signinRedirect({ prompt: 'login' }).catch(function(error) {
-                        console.error("Sign-in error:", error);
-                    });
-                } else {
-                    console.error("User manager not initialized");
-                    alert("Authentication system is not properly loaded. Please refresh the page and try again.");
-                }
-            });
+  document.addEventListener('DOMContentLoaded', function() {
+    if (document.getElementById("signIn")) {
+      document.getElementById("signIn").addEventListener("click", function() {
+        console.log('Sign-in button clicked');
+        if (typeof userManager !== 'undefined') {
+          userManager.signinRedirect({ prompt: 'login' }).catch(function(error) {
+            console.error("Sign-in error:", error);
+          });
+        } else {
+          console.error("User manager not initialized");
+          alert("Authentication system is not properly loaded. Please refresh the page and try again.");
         }
+      });
+    }
 
-        // Set up sign-up button
-        if (document.getElementById("signUp")) {
-            document.getElementById("signUp").addEventListener("click", function() {
-                console.log('Sign-up button clicked');
-                if (typeof userManager !== 'undefined') {
-                    console.log('Initiating sign-up redirect...');
-                    // Redirect to the sign-up page by adding prompt=signup
-                    userManager.signinRedirect({ prompt: 'signup' }).catch(function(error) {
-                        console.error("Sign-up error:", error);
-                    });
-                } else {
-                    console.error("User manager not initialized");
-                    alert("Authentication system is not properly loaded. Please refresh the page and try again.");
-                }
-            });
+    if (document.getElementById("signUp")) {
+      document.getElementById("signUp").addEventListener("click", function() {
+        console.log('Sign-up button clicked');
+        if (typeof userManager !== 'undefined') {
+          userManager.signinRedirect({ prompt: 'signup' }).catch(function(error) {
+            console.error("Sign-up error:", error);
+          });
+        } else {
+          console.error("User manager not initialized");
+          alert("Authentication system is not properly loaded. Please refresh the page and try again.");
         }
-    });
+      });
+    }
+  });
 </script>
-</body>
-</html>
