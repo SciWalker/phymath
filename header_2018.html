@@ -1,9 +1,5 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5RQGZZVX2"></script>
-
-<!-- Add jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -19,10 +15,6 @@
 </script>
 <!-- Add Font Awesome 5 for icons -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-
-<!-- Add SlickNav CSS and JS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/SlickNav/1.0.10/slicknav.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/SlickNav/1.0.10/jquery.slicknav.min.js"></script>
 
 <!-- Include OIDC client library and auth.js for authentication across all pages -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/oidc-client/1.11.5/oidc-client.min.js"></script>
@@ -196,18 +188,6 @@
       document.querySelectorAll('.dropdown-menu.show').forEach(function(menu) {
         menu.classList.remove('show');
       });
-    });
-  });
-</script>
-
-<!-- Initialize SlickNav -->
-<script>
-  $(document).ready(function() {
-    $('#hornav ul').slicknav({
-      prependTo: '#header .row',
-      label: '',
-      allowParentLinks: true,
-      closeOnClick: true
     });
   });
 </script>
