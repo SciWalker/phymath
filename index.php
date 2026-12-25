@@ -1,1 +1,2 @@
-testing out openssl_pkey_export
+<?php
+require __DIR__ . '/home.php';

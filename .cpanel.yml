@@ -15,6 +15,8 @@ deployment:
     - /bin/cp -R Simulations/* $DEPLOYPATH_SIMULATIONS
     - /bin/cp -R merchandise/* $DEPLOYPATH_ORIGINAL/merchandise
     - /bin/cp footer_2018.html $DEPLOYPATH_ORIGINAL
+    - /bin/cp -R studio $DEPLOYPATH_ORIGINAL
+    - /bin/cp index.php $DEPLOYPATH_ORIGINAL
     - /bin/cp home.php $DEPLOYPATH_ORIGINAL
     - /bin/cp -R assets/* $DEPLOYPATH_ORIGINAL/assets
     - /bin/cp privacy.php $DEPLOYPATH_ORIGINAL
