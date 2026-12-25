@@ -1,5 +1,6 @@
 <?php if (!defined('PHYMATH_ASSETS')) exit; ?>
-<div class="experiments" aria-label="Starting configurations" role="group">
+<p class="hopf-intro">How can circles fill a space without touching? Rotate a linked pair, then <a href="#guide">explore the mathematics ↓</a></p>
+<div id="viewer" class="experiments" aria-label="Starting configurations" role="group">
   <button data-example="pair">Linked pair</button>
   <button data-example="classic">Hopf torus</button>
   <button data-example="shells">Nested tori</button>
@@ -54,17 +55,25 @@
   </form>
 </div>
 <p class="hint">Drag to rotate or use the arrow keys. Press space on the model to pause or resume. Copy the page URL to share your settings.</p>
-<div class="reading-grid explanation">
-  <article><small>Geometry · S³ → S²</small>
-    <h2 id="concept"></h2><p id="description" aria-live="polite"></p>
-    <p>In the Hopf fibration, every point on a sphere corresponds to a circle in the three-dimensional sphere S³. The viewer projects a selection of these circles into ordinary three-dimensional space. Each layer samples one torus.</p>
-    <details><summary>How the curves are drawn</summary>
-      <p>In two complex coordinates, a curve on S³ is given by</p>
-      <div class="panel">z₁ = cos(α) e<sup>ipt</sup><br>z₂ = sin(α) e<sup>i(qt + φ/p)</sup></div>
-      <p>The two winding numbers are p and q. Each curve uses a different phase φ or torus angle α. As t runs from 0 to 2π, the curve closes. Stereographic projection divides the first three real coordinates by 1 minus the fourth. The weighted examples are Seifert fibrations with exceptional orbits outside the displayed tori.</p>
-    </details>
+<div class="reading-grid explanation" id="guide">
+  <article class="hopf-guide">
+    <small>In your current view</small>
+    <h2 id="concept"></h2>
+    <p id="description" aria-live="polite"></p>
+    <p id="geometry" class="panel"></p>
+    <?php require __DIR__.'/hopf-guide.php'; ?>
   </article>
-  <aside class="panel"><small>Try this</small><h2>Follow a single loop</h2><p>Choose Linked pair and rotate the model until you see where one circle passes through the other. Then choose Trefoil knot and trace the entire curve back to its starting point.</p>
-  <a class="row" href="/?page=labs">All simulations <span>→</span></a></aside>
+  <aside class="panel contents">
+    <small>Explore the mathematics</small>
+    <a href="#circles">01 &nbsp; Circles in four dimensions</a>
+    <a href="#map">02 &nbsp; The Hopf map</a>
+    <a href="#projection">03 &nbsp; Seeing S³ in 3D</a>
+    <a href="#tori">04 &nbsp; Nested tori</a>
+    <a href="#qubit">05 &nbsp; A single qubit</a>
+    <a href="#knots">06 &nbsp; Knots and windings</a>
+    <a href="#challenge">07 &nbsp; Test your understanding</a>
+    <a class="row" href="#viewer">Return to the model ↑</a>
+  </aside>
 </div>
-<script defer src="<?=PHYMATH_ASSETS?>hopf.js"></script>
+<script defer src="<?=PHYMATH_ASSETS?>hopf.js?v=2"></script>
+<script defer src="<?=PHYMATH_ASSETS?>bloch.js"></script>

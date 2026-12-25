@@ -222,6 +222,22 @@
       layers +
       (layers === 1 ? " layer" : " layers");
     $("#winding").textContent = "(" + p + ", " + q + ")";
+    const hole = Math.tan(Math.PI / 4 - angle / 2);
+    const positions = Array.from(
+      { length: layers },
+      (_, i) => Math.floor(count / layers) + (i < count % layers ? 1 : 0),
+    );
+    $("#geometry").textContent =
+      (layers === 1
+        ? "One torus. "
+        : "Fibres per layer, from outside in: " + positions.join(", ") + ". ") +
+      "At α = " +
+      $("#angle").value +
+      "°, the outer torus has an inner radius of " +
+      hole.toFixed(2) +
+      " and an outer radius of " +
+      extent.toFixed(2) +
+      " before the camera scales the scene.";
     const [title, text] = explanations[family];
     if ($("#concept").textContent !== title) {
       $("#concept").textContent = title;

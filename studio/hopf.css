@@ -262,3 +262,170 @@
     margin-bottom: 20px;
   }
 }
+.hopf-intro {
+  margin: -5px 0 20px;
+}
+.hopf-intro a,
+.hopf-guide summary {
+  color: var(--link);
+  font-weight: 600;
+}
+.hopf-guide {
+  min-width: 0;
+}
+.hopf-guide section {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 34px;
+}
+.hopf-guide section,
+#viewer,
+#guide {
+  scroll-margin-top: 22px;
+}
+.hopf-guide em {
+  font:
+    italic 1em Inter,
+    sans-serif;
+  color: inherit;
+  letter-spacing: normal;
+}
+.hopf-guide details {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hopf-guide summary {
+  font-size: 16px;
+}
+.hopf-guide .panel,
+.equation {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.equation {
+  background: var(--card);
+  border-left: 3px solid var(--link);
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  overflow: auto;
+}
+.equation > span:first-child:not(.overline) {
+  display: block;
+  font:
+    550 13px Inter,
+    sans-serif;
+  color: var(--link);
+  margin-bottom: 9px;
+}
+.overline {
+  text-decoration: overline;
+}
+.dimensions {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+}
+.dimensions dt {
+  font-weight: 650;
+  color: var(--link);
+}
+.dimensions dd {
+  margin: 0;
+  color: var(--dim);
+}
+.projection,
+.phase-lab {
+  margin: 28px 0;
+  border-radius: 16px;
+  background: #091831;
+  color: #e4eeff;
+  padding: 20px;
+}
+.projection svg,
+.phase-lab svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+}
+.projection figcaption {
+  font-size: 14px;
+  color: #c3d4ee;
+}
+.phase-lab label {
+  font-size: 15px;
+  display: block;
+}
+.phase-lab output {
+  color: var(--mint);
+  font-variant-numeric: tabular-nums;
+}
+.phase-lab input[type="range"] {
+  accent-color: var(--mint);
+  margin: 7px 0 14px;
+}
+.readouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 14px;
+  margin: 8px 0 16px;
+}
+.readouts div {
+  background: #152a47;
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+.readouts output {
+  float: none;
+  display: block;
+  font-size: 16px;
+}
+#phase-reset {
+  background: var(--mint);
+  color: var(--navy);
+}
+.contents {
+  position: sticky;
+  top: 24px;
+}
+.contents a {
+  display: block;
+  font-size: 15px;
+  padding: 9px 0;
+}
+.contents .row {
+  margin-top: 10px;
+  color: var(--link);
+}
+.further .row {
+  font-size: 16px;
+}
+@media (max-width: 840px) {
+  .contents {
+    position: static;
+    grid-row: 1;
+  }
+  .hopf-guide section {
+    padding: 16px 0;
+    margin-top: 20px;
+  }
+}
+@media (max-width: 580px) {
+  .hopf-guide {
+    font-size: 16px;
+  }
+  .phase-lab,
+  .projection {
+    padding: 14px;
+  }
+  .equation {
+    font-size: 18px;
+  }
+  .readouts div:first-child,
+  .readouts div:last-child {
+    grid-column: 1/-1;
+  }
+}
