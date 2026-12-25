@@ -9,7 +9,7 @@
 <p id="feedback" role="status"></p>
 <a href="?page=lesson" class="row">Review the derivation →</a>
 <a href="?page=momentum" class="row">Run an elastic collision →</a>
-<a href="https://phymath.com/Quiz.php" class="row">More quizzes →</a>
+<a href="/Quiz.php" class="row">More quizzes →</a>
 </article>
 <script>
 for(const choice of document.querySelectorAll('#answers button')){

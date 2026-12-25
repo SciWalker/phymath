@@ -633,3 +633,154 @@ select {
   max-height: 55vh;
   overflow: auto;
 }
+.reading-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: 6%;
+  align-items: start;
+}
+.reading-grid aside h2 {
+  font-size: 25px;
+  margin: 0 0 20px;
+}
+.reading-grid aside .row {
+  overflow-wrap: anywhere;
+}
+.directory small {
+  display: block;
+  margin-bottom: 16px;
+}
+.lead {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.5;
+  color: var(--ink);
+  margin-top: 0;
+  letter-spacing: -0.025em;
+}
+.profile canvas {
+  width: calc(100% + 44px);
+  margin: -22px -22px 22px;
+}
+.app-image {
+  display: block;
+  width: 100%;
+  height: 185px;
+  object-fit: contain;
+  background: white;
+}
+.reading figure {
+  text-align: center;
+  margin: 26px 0;
+}
+.reading figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+.reading figcaption,
+.demo {
+  font-size: 15px;
+}
+.reading-grid article {
+  min-width: 0;
+}
+.demo {
+  background: var(--navy);
+  color: white;
+  color-scheme: dark;
+}
+.demo p {
+  color: #d7e1f3;
+}
+.demo output {
+  color: var(--mint);
+}
+.demo input[type="range"] {
+  accent-color: var(--mint);
+}
+.demo .btn {
+  margin: 18px auto 0;
+}
+.sky,
+.times,
+.swings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+}
+.sky > div {
+  height: 196px;
+  position: relative;
+  border-bottom: 1px solid #718292;
+}
+.sky span,
+.pendulum span:after {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #74aaff;
+  position: absolute;
+  left: calc(50% - 9px);
+  bottom: 0;
+}
+#moon,
+.swings > div + div span:after {
+  background: var(--mint);
+}
+.pendulum {
+  height: 130px;
+}
+.pendulum span {
+  display: block;
+  width: 2px;
+  background: #aabacb;
+  position: relative;
+  margin: auto;
+  transform-origin: top;
+  animation: swing ease-in-out infinite;
+}
+.pendulum span:after {
+  content: "";
+  bottom: -9px;
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: rotate(calc(-1 * var(--angle, 10deg)));
+  }
+  50% {
+    transform: rotate(var(--angle, 10deg));
+  }
+}
+.swings output {
+  float: none;
+}
+@media (max-width: 840px) {
+  .reading-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .inner h1 {
+    font-size: clamp(32px, 7vw, 48px);
+    overflow-wrap: anywhere;
+  }
+  .profile canvas {
+    max-height: 220px;
+    object-fit: cover;
+  }
+  .inner .row {
+    overflow-wrap: anywhere;
+  }
+}
+
+.reading summary {
+  cursor: pointer;
+  color: var(--link);
+}
+.pendulum span:after {
+  width: var(--diameter);
+  height: var(--diameter);
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+}

@@ -1,4 +1,4 @@
-const archive = JSON.parse($("#archive").textContent);
+const subjects = JSON.parse($("#archive").textContent);
 const sessions = {
   m: "February / March",
   s: "May / June",
@@ -15,11 +15,9 @@ function options(id, values, names = {}) {
   return field.value;
 }
 function updateArchive() {
-  const maths = $("#subject").value === "9709";
-  const year = options(
-    "year",
-    maths ? ["2018", "2017"] : Object.keys(archive).reverse(),
-  );
+  const subject = $("#subject").value;
+  const archive = subjects[subject];
+  const year = options("year", Object.keys(archive).reverse());
   const box = $("#matches");
   box.replaceChildren();
   function link(title, url) {
@@ -32,13 +30,7 @@ function updateArchive() {
     a.rel = "noopener";
     box.append(a);
   }
-  for (const el of fields.slice(2)) el.parentElement.hidden = maths;
-  if (maths) {
-    link(
-      "Mathematics · " + year,
-      "https://phymath.com/CIE_9709/" + year + "/" + year + "_math.php",
-    );
-  } else if (year) {
+  if (year) {
     const session = options("session", Object.keys(archive[year]), sessions);
     const docs = archive[year][session];
     const codes = Object.keys(docs).filter((k) => docs[k].qp);
@@ -48,7 +40,9 @@ function updateArchive() {
     $("#variant").disabled = !variants.some(Boolean);
     const code = paper + variant;
     if (code) {
-      box.append("9702 / " + code + " · " + sessions[session] + " " + year);
+      box.append(
+        subject + " / " + code + " · " + sessions[session] + " " + year,
+      );
       link("Question paper", docs[code].qp);
       link(
         docs[code].ms ? "Mark scheme" : "Mark scheme (session)",
@@ -61,7 +55,7 @@ function updateArchive() {
       }
     }
     link("Examiner report", docs.report?.er);
-  } else box.append("The physics archive is unavailable.");
+  } else box.append("The archive is unavailable.");
   for (const field of fields) {
     if (field.parentElement.hidden || !field.value) params.delete(field.id);
     else params.set(field.id, field.value);

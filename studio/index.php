@@ -9,21 +9,25 @@ $labs=[
 ];
 $pages=['home'=>'Physics & mathematics','lesson'=>'Momentum explained']+$nav;
 foreach($labs as $id=>$lab) $pages[$id]=$lab[0];
-$page=$_GET['page']??'home';
+$destinations=require __DIR__.'/destinations.php';
+foreach($destinations as $id=>$item) $pages[$id]=$item['title'];
+$page=defined('PHYMATH_PAGE') ? PHYMATH_PAGE : ($_GET['page']??'home');
 if(!is_string($page)||!isset($pages[$page])) $page='home';
-$active=isset($labs[$page])?'labs':($page==='lesson'?'learn':$page);
-$resources=[
- 'Momentum explained'=>'?page=lesson',
- 'Why do astronauts move slowly on the Moon?'=>'https://phymath.com/why-does-astronaut-move-in-slow-motion-on-the-moon.php',
- 'Introduction to the Fibonacci sequence'=>'https://phymath.com/Mathematics%20Articles/March/Fibonacci.php',
- 'Physics articles'=>'https://phymath.com/List%20of%20Physics%20Articles.php',
- 'Mathematics articles'=>'https://phymath.com/Math%20Articles%20List.php',
- 'Derivations'=>'https://phymath.com/Derivations.php',
- 'Physics notes'=>'https://phymath.com/lecture_notes/notes.php',
- 'Applications'=>'https://phymath.com/apps.php'
-];
+$active=$page;
+if (isset($labs[$page])) $active='labs';
+if (in_array($page,['lesson','physics','maths','derivations','notes','apps','moon','fibonacci'],true)) $active='learn';
+if (in_array($page,['contact','tuition'],true)) $active='about';
+if ($page==='quizzes') $active='practice';
+function destination($id){
+    global $destinations;
+    return $destinations[$id]['url']??'?page='.$id;
+}
+$resources=[];
+foreach(['lesson','moon','fibonacci','physics','maths','derivations','notes','apps'] as $id){
+    $resources[$pages[$id]]=destination($id);
+}
 function links($list){
- foreach($list as $label=>$url) echo "<a class='row' href='$url'>$label <span>→</span></a>";
+ foreach($list as $label=>$url) echo '<a class="row" href="'.htmlspecialchars($url).'">'.htmlspecialchars($label).' <span aria-hidden="true">→</span></a>';
 }
 function model(){ ?>
 <div class="model">
@@ -35,7 +39,7 @@ function model(){ ?>
 function cards($items){ ?>
 <div class="cards">
 <?php foreach($items as $id=>[$title,$topic,$question]): ?>
-<a class="card" href="?page=<?=$id?>">
+<a class="card" href="<?=destination($id)?>">
 <canvas data-art="<?=$id?>" width="840" height="380" aria-hidden="true"></canvas>
 <div><small><?=$topic?></small><h3><?=$title?></h3><p><?=$question?></p></div><span class="open">↗</span>
 </a>
@@ -46,11 +50,25 @@ function cards($items){ ?>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<?php if(defined('PHYMATH_PAGE')): ?><base href="/"><?php endif;?>
+<?php if(isset($destinations[$page])): ?><link rel="canonical" href="https://phymath.com<?=destination($page)?>"><?php endif;?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=$pages[$page]?> · PhyMath</title>
-<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css">
+<title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=2">
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
 <script defer src="<?=PHYMATH_ASSETS?>ui.js"></script>
+<?php
+// Preserve the original header's Google tags on the migrated pages only.
+if (isset($destinations[$page]) && in_array($_SERVER['HTTP_HOST']??'', ['phymath.com','www.phymath.com'],true)): ?>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8733815049329161" crossorigin="anonymous"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5RQGZZVX2"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Q5RQGZZVX2');
+</script>
+<?php endif; ?>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -58,7 +76,7 @@ function cards($items){ ?>
   <img src="/assets/img/logo/logo-phymath.jpg" width="1000" height="301" alt="PhyMath — Science and Tech Resources">
 </a>
 <nav id="nav"><?php foreach($nav as $id=>$title): ?>
-<a href="?page=<?=$id?>" <?=$active===$id?'aria-current="page"':''?>><?=$title?></a>
+<a href="<?=destination($id)?>" <?=$active===$id?'aria-current="page"':''?>><?=$title?></a>
 <?php endforeach;?></nav>
 <div class="actions">
 <button id="find" aria-label="Search PhyMath"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button>
@@ -66,7 +84,7 @@ function cards($items){ ?>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">☰</button>
 </div></div></header>
 <dialog aria-label="Search PhyMath"><form method="dialog"><input type="search" placeholder="Search PhyMath" aria-label="Search PhyMath" autofocus><button aria-label="Close">×</button></form>
-<div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]="?page=$id";links($index+$resources);?></div><p hidden>No matches. Try “gravity” or “papers”.</p></dialog>
+<div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]=destination($id);links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</p></dialog>
 <main>
 <?php if($page==='home'): ?>
 <section class="hero"><div class="wrap split">
@@ -83,12 +101,12 @@ function cards($items){ ?>
 </section>
 <section class="wrap lower">
 <div><h2>Explore an idea</h2><?php links(array_slice($resources,0,3));?></div>
-<div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>'https://phymath.com/lecture_notes/notes.php','Practice questions'=>'?page=practice']);?></div>
+<div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Practice questions'=>'?page=practice']);?></div>
 </section>
 <?php else: ?>
 <section class="wrap section inner">
-<a href="./">PhyMath</a> / <?=$pages[$page]?>
-<h1><?=$pages[$page]?></h1>
+<a href="./">PhyMath</a> / <?=htmlspecialchars($pages[$page])?>
+<h1><?=htmlspecialchars($pages[$page])?></h1>
 <?php if($page==='labs'): ?>
 <input type="search" id="filter" placeholder="Filter by topic or experiment" aria-label="Filter experiments">
 <?php cards($labs);?><p hidden id="empty">No experiments found.</p>
@@ -98,11 +116,9 @@ function cards($items){ ?>
 <?php elseif(isset($labs[$page])): require __DIR__.'/lab.php';
 elseif(in_array($page,['papers','lesson','practice'],true)): require __DIR__.'/'.$page.'.php';
 elseif($page==='learn'): links($resources);
-else: ?>
-<p>PhyMath brings physics and mathematics together through experiments, worked examples and exam resources.</p>
-<?php links(['About PhyMath'=>'https://phymath.com/About.php','Online tuition'=>'https://phymath.com/online_tuition.php','Contact'=>'https://phymath.com/Contact.php']); endif;?>
+else: require __DIR__.'/content.php'; endif;?>
 </section>
 <?php endif;?>
 </main>
-<footer class="wrap">PhyMath <a href="?page=about">About &amp; contact</a></footer>
+<footer class="wrap">PhyMath <a href="/About.php">About &amp; contact</a></footer>
 </body></html>

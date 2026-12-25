@@ -4,6 +4,7 @@ deployment:
     - export DEPLOYPATH=/home/sciwalker/public_html/tech
     - /bin/cp -R tech/qr_code $DEPLOYPATH
     - export DEPLOYPATH_ORIGINAL=/home/sciwalker/public_html/
+    - /bin/cp -R studio $DEPLOYPATH_ORIGINAL
     - /bin/cp auth.js $DEPLOYPATH_ORIGINAL
     - /bin/cp header_2018.html $DEPLOYPATH_ORIGINAL
     - /bin/cp Simulations.php $DEPLOYPATH_ORIGINAL
@@ -15,7 +16,6 @@ deployment:
     - /bin/cp -R Simulations/* $DEPLOYPATH_SIMULATIONS
     - /bin/cp -R merchandise/* $DEPLOYPATH_ORIGINAL/merchandise
     - /bin/cp footer_2018.html $DEPLOYPATH_ORIGINAL
-    - /bin/cp -R studio $DEPLOYPATH_ORIGINAL
     - /bin/cp index.php $DEPLOYPATH_ORIGINAL
     - /bin/cp home.php $DEPLOYPATH_ORIGINAL
     - /bin/cp -R assets/* $DEPLOYPATH_ORIGINAL/assets
@@ -26,4 +26,5 @@ deployment:
     - /bin/cp Quiz.php $DEPLOYPATH_ORIGINAL
     - /bin/cp -R quizzes/* $DEPLOYPATH_ORIGINAL/quizzes
     - /bin/cp Contact.php $DEPLOYPATH_ORIGINAL
-
+    - /bin/cp About.php online_tuition.php "Math Articles List.php" Derivations.php "$DEPLOYPATH_ORIGINAL"
+    - /bin/cp lecture_notes/notes.php "$DEPLOYPATH_ORIGINAL/lecture_notes/"
