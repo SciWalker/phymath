@@ -58,9 +58,10 @@ function cards($items){ ?>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
 <script defer src="<?=PHYMATH_ASSETS?>ui.js"></script>
 <?php
-// Preserve the original header's Google tags on the migrated pages only.
-if (isset($destinations[$page]) && in_array($_SERVER['HTTP_HOST']??'', ['phymath.com','www.phymath.com'],true)): ?>
+// Load Auto ads on every production page. Keep local previews ad-free.
+if (in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['phymath.com','www.phymath.com'], true)): ?>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8733815049329161" crossorigin="anonymous"></script>
+<?php if (isset($destinations[$page])): ?>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5RQGZZVX2"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -68,6 +69,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-Q5RQGZZVX2');
 </script>
+<?php endif; ?>
 <?php endif; ?>
 </head>
 <body>
