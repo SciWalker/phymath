@@ -32,7 +32,7 @@ function links($list){
 function model(){ ?>
 <div class="model">
 <canvas id="fibres" tabindex="0" aria-label="Linked Hopf circles. Drag or use arrow keys to rotate."></canvas>
-<div class="caption"><span>FIG. 01</span> Hopf fibration</div>
+<a class="caption" href="?page=hopf"><span>FIG. 01</span> Hopf fibration ↗</a>
 <div class="tools"><button id="rotate" aria-label="Pause rotation">Ⅱ</button><button id="reset" aria-label="Reset orientation">↺</button></div>
 </div><script defer src="<?=PHYMATH_ASSETS?>fibres.js"></script>
 <?php }
@@ -53,8 +53,11 @@ function cards($items){ ?>
 <?php if(defined('PHYMATH_PAGE')): ?><base href="/"><?php endif;?>
 <?php if(isset($destinations[$page])): ?><link rel="canonical" href="https://phymath.com<?=destination($page)?>"><?php endif;?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=2">
+<?php if($page==='hopf'): ?>
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css">
+<?php endif;?>
+<title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
 <script defer src="<?=PHYMATH_ASSETS?>ui.js"></script>
 <?php
@@ -106,15 +109,14 @@ gtag('config', 'G-Q5RQGZZVX2');
 <div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Practice questions'=>'?page=practice']);?></div>
 </section>
 <?php else: ?>
-<section class="wrap section inner">
+<section class="wrap section inner<?=$page==='hopf'?' explorer':''?>">
 <a href="./">PhyMath</a> / <?=htmlspecialchars($pages[$page])?>
 <h1><?=htmlspecialchars($pages[$page])?></h1>
 <?php if($page==='labs'): ?>
 <input type="search" id="filter" placeholder="Filter by topic or experiment" aria-label="Filter experiments">
 <?php cards($labs);?><p hidden id="empty">No experiments found.</p>
 <?php elseif($page==='hopf'): ?>
-<p>Drag to rotate this family of linked circles. Each circle links once with every other circle on the torus.</p>
-<div class="hero"><?php model();?></div>
+<?php require __DIR__.'/hopf.php'; ?>
 <?php elseif(isset($labs[$page])): require __DIR__.'/lab.php';
 elseif(in_array($page,['papers','lesson','practice'],true)): require __DIR__.'/'.$page.'.php';
 elseif($page==='learn'): links($resources);
