@@ -80,7 +80,11 @@ gtag('config', 'G-Q5RQGZZVX2');
 <?php endif; ?>
 </head>
 <body>
-<header><div class="wrap bar">
+<?php
+// Keep the homepage navigation and hero together. Allow Auto ads after the hero.
+$homeExclusion = $page === 'home' ? ' data-no-auto-ads="all"' : '';
+?>
+<header<?=$homeExclusion?>><div class="wrap bar">
 <a class="brand" href="./">
   <img src="/assets/img/logo/logo-phymath.jpg" width="1000" height="301" alt="PhyMath — Science and Tech Resources">
 </a>
@@ -92,13 +96,13 @@ gtag('config', 'G-Q5RQGZZVX2');
 <button id="theme" aria-label="Dark reading mode"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg></button>
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">☰</button>
 </div></div></header>
-<dialog aria-label="Search PhyMath"><form method="dialog"><input type="search" placeholder="Search PhyMath" aria-label="Search PhyMath" autofocus><button aria-label="Close">×</button></form>
+<dialog aria-label="Search PhyMath"<?=$homeExclusion?>><form method="dialog"><input type="search" placeholder="Search PhyMath" aria-label="Search PhyMath" autofocus><button aria-label="Close">×</button></form>
 <div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]=destination($id);$index['Angular momentum · Ice skater']='?page=momentum&mode=skater';
 $index['Angular momentum · Satellite reaction wheel']='?page=momentum&mode=satellite';
 links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</p></dialog>
 <main>
 <?php if($page==='home'): ?>
-<section class="hero"><div class="wrap split">
+<section class="hero" data-no-auto-ads="before|inside"><div class="wrap split">
 <div class="intro">
 <div class="label"><i></i> Interactive learning</div>
 <h1>Physics &amp; maths<br><em>in motion.</em></h1>
