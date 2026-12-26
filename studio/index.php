@@ -55,7 +55,7 @@ function cards($items){ ?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=2">
 <?php if($page==='hopf'): ?>
-<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=2">
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=3">
 <?php endif;?>
 <?php if(in_array($page,['momentum','gas'],true)): ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>momentum.css?v=3">
