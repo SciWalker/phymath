@@ -2,7 +2,13 @@
   const canvas = $("#scene"),
     ctx = canvas.getContext("2d"),
     mode = canvas.dataset.mode;
-  const inputs = [...document.querySelectorAll(".parameters input")];
+  const linear = mode === "collision";
+  const sliders = [
+    ...document.querySelectorAll(".parameters input[type=range]"),
+  ];
+  const inputs = linear
+    ? [...document.querySelectorAll(".exact input[type=number]")]
+    : sliders;
   const scrub = $("#scrub"),
     play = $("#run"),
     tau = 2 * Math.PI;
@@ -12,7 +18,15 @@
     white = "#e4efff";
   ctx.scale(2, 2);
   const presets = {
-    collision: [null, [2, 3, 4, -1, 0], [2, 2, 3, 0, 1]],
+    collision: [
+      null,
+      [2, 3, 4, -1, 0, 4],
+      [2, 2, 3, 0, 1, 4],
+      [60000, 90000, 1.5, 0, 0, 10],
+      [1500, 1200, 25, 18, 0.25, 35],
+      [0.06, 500, 45, 0, 0.8, 5],
+      [1, 1, 200, -200, 0.95, 10],
+    ],
     skater: [null, [2, 2, 0.3, 0.75, 2], [2, 2, 0.75, 0.3, -2]],
     satellite: [null, [4, 0.5, -1, 2], [10, 0.5, 1, 2]],
   };
@@ -55,7 +69,16 @@
     playing = false,
     last = 0,
     frame;
-  const fmt = (n) => (Math.abs(n) < 0.005 ? 0 : n).toFixed(2);
+  const fmt = (n) => {
+    if (n === null) return "None";
+    if (!linear) return (Math.abs(n) < 0.005 ? 0 : n).toFixed(2);
+    if (Math.abs(n) < 1e-12) return "0.00";
+    if (Math.abs(n) < 0.01 || Math.abs(n) >= 1e6) return n.toExponential(3);
+    return n.toFixed(Math.abs(n) < 1 ? 4 : 2);
+  };
+  const clockText = (n) =>
+    linear && model.duration < 1 ? n.toFixed(5) : fmt(n);
+  let timeFactor = 1;
   function line(x, y, u, v, color, width = 2) {
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
@@ -106,42 +129,72 @@
   }
   function collision(s) {
     grid();
-    const [m, n, , , e] = values;
+    const [m, n, u, v, e, gap] = values;
+    const noHit = model.hit === null;
+    // Follow the pair only when a fixed camera would clip either body.
+    const scale = (noHit ? 260 : 500) / gap;
+    const offset = Math.max(s.y - 285 / scale, Math.min(s.x + 285 / scale, 0));
+    const peak = Math.max(
+      Math.abs(u),
+      Math.abs(v),
+      Math.abs(s.blue),
+      Math.abs(s.orange),
+      0.1,
+    );
     line(0, 239, 800, 239, "#94b4df", 3);
-    for (let j = -50; j <= 50; j++) {
-      const x = 400 + 7.8 * j;
-      line(x, 241, x, j % 10 === 0 ? 265 : 250, "#94b4df", 2);
-      if (j % 10 === 0) text(j / 10 + "", x, 288, "#b8c9e9", 18);
+    const step = gap / 5;
+    const middle = Math.round(offset / step);
+    for (let j = middle - 8; j <= middle + 8; j++) {
+      const x = 400 + scale * (j * step - offset);
+      line(x, 241, x, 261, "#94b4df", 2);
+      for (let k = 1; k < 5; k++)
+        line(
+          x + (k * scale * step) / 5,
+          241,
+          x + (k * scale * step) / 5,
+          249,
+          "#94b4df",
+          1,
+        );
     }
-    text("Position (m)", 400, 334);
-    for (const [x, v, mass, color] of [
-      [364 + 78 * s.x, s.blue, m, blue],
-      [436 + 78 * s.y, s.orange, n, gold],
+    const distance = Math.max(0, s.y - s.x);
+    text("Gap   " + Number(distance.toFixed(4)) + " m", 400, 319, white, 26);
+    text(
+      "Major tick   " + Number(step.toFixed(3)) + " m",
+      400,
+      361,
+      "#b8c9e9",
+      19,
+    );
+    for (const [x, velocity, mass, color, sign] of [
+      [364 + scale * (s.x - offset), s.blue, m, blue, -1],
+      [436 + scale * (s.y - offset), s.orange, n, gold, 1],
     ]) {
       sphere(x, 202, 36, color);
-      text(mass + " kg", x, 157, color, 22);
-      const length = Math.min(15 + Math.abs(v) * 23, 132);
+      const name =
+        mass >= 1000 ? Number((mass / 1000).toFixed(5)) + " t" : mass + " kg";
+      const labelX = Math.max(78, Math.min(722, x + sign * 34));
+      text(name, labelX, 151, color, 22);
+      const length = 16 + (Math.abs(velocity) / peak) * 114;
       const start = Math.min(786 - length, Math.max(14, x - length / 2));
-      arrow(
-        v > 0 ? start : start + length,
-        color === blue ? 85 : 112,
-        Math.sign(v) * length,
-        color,
-      );
+      if (Math.abs(velocity) > 1e-12)
+        arrow(
+          velocity > 0 ? start : start + length,
+          sign < 0 ? 65 : 107,
+          Math.sign(velocity) * length,
+          color,
+        );
     }
-    $("#event").textContent = !s.after
-      ? "Approaching"
-      : e === 0
-        ? "Coupled"
-        : "After impact";
-    return [
-      s.p,
-      s.energy,
-      model.initial - s.energy,
-      s.blue,
-      s.orange,
-      model.hit,
-    ];
+    $("#event").textContent = noHit
+      ? u === v
+        ? "Constant gap"
+        : "Moving apart"
+      : !s.after
+        ? "Approaching"
+        : e === 0
+          ? "Coupled"
+          : "After impact";
+    return [s.p, s.energy, s.loss, s.blue, s.orange, model.hit];
   }
   function skater(s) {
     grid();
@@ -299,7 +352,15 @@
     const begin = model.state(0),
       end = model.state(model.duration);
     let prompt, answer;
-    if (mode === "collision") {
+    if (linear && model.hit === null) {
+      prompt = "Will the objects collide?";
+      answer =
+        values[2] === values[3]
+          ? "No. Equal velocities keep the starting gap constant."
+          : "No. The gap grows by " +
+            fmt(values[3] - values[2]) +
+            " metres each second. Increase the blue velocity above the orange velocity to produce an impact.";
+    } else if (mode === "collision") {
       prompt = "How fast will each object move after impact?";
       answer =
         "The total momentum is " +
@@ -311,7 +372,7 @@
         " m/s and orange " +
         fmt(end.orange) +
         " m/s. The kinetic energy decreases by " +
-        fmt(begin.energy - end.energy) +
+        fmt(end.loss) +
         " J.";
     } else if (mode === "skater") {
       prompt = "What will the final angular velocity be?";
@@ -347,9 +408,10 @@
   function draw() {
     const valuesNow = { collision, skater, satellite }[mode](model.state(t));
     readings.forEach((el, i) => (el.textContent = fmt(valuesNow[i])));
+    if (linear) readings[5].nextElementSibling.hidden = model.hit === null;
     scrub.value = t;
-    $("#clock").value = fmt(t) + " / " + fmt(model.duration) + " s";
-    scrub.setAttribute("aria-valuetext", fmt(t) + " seconds");
+    $("#clock").value = clockText(t) + " / " + clockText(model.duration) + " s";
+    scrub.setAttribute("aria-valuetext", clockText(t) + " seconds");
     play.textContent = playing
       ? "Pause"
       : t === 0
@@ -362,15 +424,35 @@
     playing = false;
     cancelAnimationFrame(frame);
   }
-  function configure() {
+  function configure(activeSlider) {
     pause();
     t = 0;
-    values = inputs.map((input) => {
+    values = inputs.map((input, i) => {
+      if (linear) {
+        const slider = sliders[i];
+        if (slider !== activeSlider)
+          slider.value = i < 2 ? Math.log10(+input.value) : input.value;
+        slider.setAttribute(
+          "aria-valuetext",
+          input.value + " " + slider.dataset.unit,
+        );
+        return +input.value;
+      }
       input.previousElementSibling.value =
         input.value + " " + input.dataset.unit;
       return Number(input.value);
     });
     model = mechanics[mode](values);
+    if (linear) {
+      timeFactor = model.duration / 4;
+      $("#impact").disabled = model.hit === null;
+      $("#impact").textContent =
+        model.hit === null ? "No collision" : "Jump to impact";
+      $("#time-scale").textContent =
+        "At 1×, 4 s of playback = " +
+        clockText(model.duration) +
+        " s simulated";
+    }
     scrub.max = model.duration;
     question();
     draw();
@@ -379,7 +461,10 @@
     if (!playing) return;
     t = Math.min(
       model.duration,
-      t + Math.min(0.08, (now - last) / 1000) * Number($("#rate").value),
+      t +
+        Math.min(0.08, (now - last) / 1000) *
+          Number($("#rate").value) *
+          timeFactor,
     );
     last = now;
     if (t >= model.duration) playing = false;
@@ -419,12 +504,44 @@
     preset();
   };
   $("#preset").onchange = preset;
-  inputs.forEach(
-    (input) =>
-      (input.oninput = () => {
-        $("#preset").value = "custom";
-        configure();
-      }),
-  );
+  function custom(activeSlider) {
+    $("#preset").value = "custom";
+    configure(activeSlider);
+  }
+  if (linear) {
+    $("#impact").onclick = () => {
+      pause();
+      t = model.hit;
+      draw();
+    };
+    sliders.forEach((slider, i) => {
+      const input = inputs[i];
+      if (i < 2) {
+        slider.min = -2;
+        slider.max = 5;
+        slider.step = "any";
+      }
+      slider.oninput = () => {
+        input.value =
+          i < 2
+            ? Number((10 ** Number(slider.value)).toPrecision(3)).toFixed(2)
+            : slider.value;
+        custom(slider);
+      };
+      input.onchange = () => {
+        const raw = input.valueAsNumber;
+        const clamped = Number.isFinite(raw)
+          ? Math.min(+input.max, Math.max(+input.min, raw))
+          : values[i];
+        input.value = Number(
+          (Math.round(clamped / +input.step) * +input.step).toFixed(2),
+        );
+        custom();
+      };
+      input.onkeydown = (e) => {
+        if (e.key === "Enter") input.blur();
+      };
+    });
+  } else inputs.forEach((input) => (input.oninput = custom));
   configure();
 })();

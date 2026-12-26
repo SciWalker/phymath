@@ -1,30 +1,36 @@
 // All states are evaluated at absolute time in SI units so seeking never accumulates integration error.
 const mechanics = {
-  collision([a, b, u, v, e]) {
+  collision([a, b, u, v, e, gap = 4]) {
     const p = a * u + b * v,
-      relative = e * (u - v),
-      hit = 4 / (u - v);
-    const left = (p - b * relative) / (a + b),
-      right = (p + a * relative) / (a + b);
+      closing = u - v;
+    const hit = closing > 0 ? gap / closing : null;
+    const separation = e * closing;
+    const left = (p - b * separation) / (a + b),
+      right = (p + a * separation) / (a + b);
     const initial = (a * u * u + b * v * v) / 2;
+    // One initial gap of relative travel on either side of the contact event.
     const duration =
-      hit + Math.min(4, 3.85 / Math.max(Math.abs(left), Math.abs(right)));
+      hit === null
+        ? gap / Math.max(Math.abs(closing), Math.abs(u), Math.abs(v), gap / 4)
+        : 2 * hit;
+    const loss = 0.5 * ((a * b) / (a + b)) * (1 - e * e) * closing ** 2;
     return {
       duration,
       hit,
       initial,
       state(t) {
-        const after = t >= hit,
-          blue = after ? left : u,
+        const after = hit !== null && t >= hit;
+        const blue = after ? left : u,
           orange = after ? right : v;
         return {
           after,
           blue,
           orange,
-          x: blue * (t - hit),
-          y: orange * (t - hit),
+          x: hit === null ? -gap / 2 + u * t : blue * (t - hit),
+          y: hit === null ? gap / 2 + v * t : orange * (t - hit),
           p: a * blue + b * orange,
           energy: (a * blue * blue + b * orange * orange) / 2,
+          loss: after ? loss : 0,
         };
       },
     };

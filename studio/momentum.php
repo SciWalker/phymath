@@ -2,10 +2,10 @@
 if (!defined('PHYMATH_ASSETS')) exit;
 $modes = [
     'collision' => ['Linear collision', 'Can two objects stick together and still conserve momentum?', [
-        ['Blue mass','kg',1,6,2,1],['Orange mass','kg',1,6,3,1],
-        ['Blue velocity','m/s',1,5,3,.5],['Orange velocity','m/s',-5,0,-1,.5],
-        ['Restitution (e)','',0,1,1,.1]
-    ], ['Elastic impact','Carts that couple','Equal masses']],
+        ['Blue mass','kg',.01,100000,2,.01],['Orange mass','kg',.01,100000,3,.01],
+        ['Blue velocity','m/s',-200,200,3,.1],['Orange velocity','m/s',-200,200,-1,.1],
+        ['Restitution (e)','',0,1,1,.01],['Starting gap','m',.1,100,4,.1]
+    ], ['Elastic impact','Carts that couple','Equal masses','Railway coupling','Rear-end impact','Ball against a heavy cart','High-speed head-on']],
     'skater' => ['Ice skater', 'Why does a skater spin faster when they pull their arms in?', [
         ['Mass per hand','kg',.5,4,2,.25],['Body inertia','kg·m²',1,6,2,.25],
         ['Starting radius','m',.25,.8,.75,.05],['Final radius','m',.25,.8,.3,.05],
@@ -42,6 +42,9 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
    </div>
   </div>
   <?php if ($mode==='satellite'): ?><div class="mission"><b>Pointing challenge</b> <span id="aim" role="status"></span></div><?php endif;?>
+  <?php if($mode==='collision'): ?>
+  <div class="mission"><button id="impact">Jump to impact</button><span id="time-scale"></span></div>
+  <?php endif;?>
   <dl id="metrics" aria-label="Live measurements" aria-live="off"></dl>
  </div>
  <div class="panel parameters">
@@ -50,11 +53,22 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
    <select id="preset"><?php foreach ($presets as $i=>$label): ?><option value="<?=$i?>"><?=$label?></option><?php endforeach;?><option disabled value="custom">Custom</option></select>
   </label>
   <?php foreach($inputs as $i=>[$label,$unit,$min,$max,$value,$step]): ?>
+  <?php if($mode==='collision'): ?>
+  <div class="exact">
+   <label for="number<?=$i?>"><?=$label?> <?=$unit ? "($unit)" : ""?></label>
+   <input type="number" id="number<?=$i?>" min="<?=$min?>" max="<?=$max?>" step="<?=$step?>" value="<?=$value?>">
+   <input type="range" id="param<?=$i?>" aria-label="<?=$label?> slider" data-unit="<?=$unit?>" min="<?=$min?>" max="<?=$max?>" step="<?=$step?>" value="<?=$value?>">
+  </div>
+  <?php else: ?>
   <label><?=$label?> <output for="param<?=$i?>"></output>
     <input type="range" id="param<?=$i?>" min="<?=$min?>" max="<?=$max?>" value="<?=$value?>" step="<?=$step?>" data-unit="<?=$unit?>">
   </label>
-  <?php endforeach;?>
+  <?php endif; endforeach;?>
+  <?php if($mode==='collision'): ?>
+  <p>Type exact values or drag. Mass spans 0.01–100,000 kg on a logarithmic slider. Velocities run from −200 to +200 m/s, restitution from 0 to 1 and the gap from 0.1 to 100 m.</p>
+  <?php else: ?>
   <p>Drag the timeline to inspect any instant. Changing a parameter restarts the experiment.</p>
+  <?php endif;?>
  </div>
 </div>
 <div class="reading-grid analysis">
@@ -63,9 +77,9 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 <?php if($mode==='collision'): ?>
 <h2>Why railway wagons couple</h2>
 <p>A wagon can roll into another and latch onto it. The pair shares a velocity after impact. Momentum is conserved during the short collision if the external impulse is negligible. Some kinetic energy goes into deformation, heat and sound.</p>
-<p>Choose <strong>Carts that couple</strong> to model this with two small lab carts. Raise the coefficient of restitution from 0 to 1 to change a sticking collision into an elastic bounce. Right is positive. The arrows show the velocities.</p>
+<p>Choose <strong>Carts that couple</strong> to model this with two small lab carts. Raise the coefficient of restitution from 0 to 1 to change a sticking collision into an elastic bounce. Right is positive. Blue starts on the left. A collision requires blue’s signed velocity to exceed orange’s. Try <strong>Rear-end impact</strong> to see two objects moving in the same direction.</p>
 <div class="panel formula">p = m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂<br>v₂ − v₁ = e(u₁ − u₂)</div>
-<p>Here u and v are velocities before and after impact. The model treats the objects as non-rotating masses on a frictionless track.</p>
+<p>Here u and v are velocities before and after impact. The model treats the objects as non-rotating masses on a frictionless track. The gap is measured between their facing surfaces. The camera follows the pair when needed, while the arrows and velocity readings stay in the ground frame. The timeline shows simulated seconds. Playback adapts to make very short and very long events visible.</p>
 <?php elseif($mode==='skater'): ?>
 <h2>Where the extra spin comes from</h2>
 <p>Watch the skater from above. The gold markers represent the same two masses throughout the spin. Pulling them closer to the axis reduces the moment of inertia I. With negligible external torque, angular momentum L stays constant, so angular velocity ω rises in magnitude.</p>
@@ -92,5 +106,5 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 <a class="row" href="?page=lesson">Linear momentum lesson →</a>
 <a class="row" href="?page=practice">Try a practice question →</a></aside>
 </div>
-<script defer src="<?=PHYMATH_ASSETS?>mechanics.js"></script>
-<script defer src="<?=PHYMATH_ASSETS?>momentum.js"></script>
+<script defer src="<?=PHYMATH_ASSETS?>mechanics.js?v=2"></script>
+<script defer src="<?=PHYMATH_ASSETS?>momentum.js?v=2"></script>

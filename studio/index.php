@@ -58,7 +58,7 @@ function cards($items){ ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=2">
 <?php endif;?>
 <?php if($page==='momentum'): ?>
-<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>momentum.css">
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>momentum.css?v=2">
 <?php endif;?>
 <title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>

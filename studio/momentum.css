@@ -279,4 +279,61 @@
   color: var(--link);
   font-weight: 600;
 }
-.connection {border-top:1px solid var(--line);padding-top:16px}
+.connection {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.exact {
+  display: grid;
+  grid-template-columns: 1fr 108px;
+  align-items: center;
+  column-gap: 5px;
+}
+.exact input[type="number"] {
+  padding: 5px 6px;
+  width: 100%;
+  font-size: 14px;
+  border-radius: 6px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.exact input[type="range"] {
+  grid-column: 1/-1;
+}
+.parameters:has(.exact) {
+  gap: 10px;
+}
+#impact {
+  width: auto;
+  height: auto;
+  padding: 5px 9px;
+  border-radius: 7px;
+  color: var(--link);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}
+#impact:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.mission {
+  align-items: center;
+}
+#metrics dd {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .exact {
+    grid-column: 1/-1;
+  }
+  .exact input[type="number"] {
+    font-size: 16px;
+  }
+  .stage:has(+ .mission #impact) .playbar {
+    flex-wrap: wrap;
+  }
+  .stage:has(+ .mission #impact) #clock {
+    font-size: 11px;
+  }
+}
