@@ -2,10 +2,10 @@
 if (!defined('PHYMATH_ASSETS')) define('PHYMATH_ASSETS', '');
 $nav=['learn'=>'Learn','labs'=>'Simulations','practice'=>'Practice','papers'=>'Past papers','about'=>'About'];
 $labs=[
+ 'hopf'=>['Hopf fibration','Geometry','How can circles fill three-dimensional space?'],
  'momentum'=>['Conservation of momentum','Mechanics','Explore collisions, spinning skaters and satellite reaction wheels.'],
  'gravity'=>['Orbital gravity','Gravitation','How fast must a satellite move to stay in orbit?'],
  'gas'=>['Gas molecules','Thermal physics','What changes when you heat a gas?'],
- 'hopf'=>['Hopf fibration','Geometry','How can circles fill three-dimensional space?']
 ];
 $pages=['home'=>'Physics & mathematics','lesson'=>'Momentum explained']+$nav;
 foreach($labs as $id=>$lab) $pages[$id]=$lab[0];
@@ -53,7 +53,7 @@ function cards($items){ ?>
 <?php if(defined('PHYMATH_PAGE')): ?><base href="/"><?php endif;?>
 <?php if(isset($destinations[$page])): ?><link rel="canonical" href="https://phymath.com<?=destination($page)?>"><?php endif;?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=2">
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=3">
 <?php if($page==='hopf'): ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=3">
 <?php endif;?>
@@ -108,7 +108,7 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 </div><?php model();?></div></section>
 <section class="wrap section">
 <div class="heading"><h2>Featured experiments</h2><a href="?page=labs">All simulations <span>→</span></a></div>
-<?php cards(array_slice($labs,0,3));?>
+<?php cards($labs);?>
 </section>
 <section class="wrap lower">
 <div><h2>Explore an idea</h2><?php links(array_slice($resources,0,3));?></div>

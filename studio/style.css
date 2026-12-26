@@ -333,7 +333,12 @@ article a {
   gap: 24px;
 }
 .cards {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1120px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .card {
   border-radius: 18px;
@@ -459,9 +464,6 @@ dialog input[type="search"] {
   }
   .wrap {
     width: 91%;
-  }
-  .cards {
-    grid-template-columns: repeat(2, 1fr);
   }
   .btn {
     padding: 0 14px;
