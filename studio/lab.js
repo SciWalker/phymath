@@ -1,6 +1,5 @@
 const scene = $("#scene"),
-  pen = scene.getContext("2d"),
-  kind = scene.dataset.lab;
+  pen = scene.getContext("2d");
 pen.scale(2, 2);
 const controls = [...document.querySelectorAll(".lab input")],
   run = $("#run");
@@ -63,34 +62,6 @@ function gravity([speed]) {
     );
   };
 }
-function gas([temperature]) {
-  const ratio = Math.sqrt(temperature / 300);
-  function bounce(x, limit) {
-    return (
-      10 +
-      limit -
-      Math.abs((((x % (limit * 2)) + 2 * limit) % (limit * 2)) - limit)
-    );
-  }
-  return () => {
-    for (let i = 0; i < 54; i++) {
-      const d = time * ratio * 85;
-      dot(
-        bounce(i * 233 + d * Math.cos(i), 700),
-        bounce(i * 173 + d * Math.sin(i), 360),
-        9,
-        "#38e4de",
-      );
-    }
-    return (
-      "RMS speed " +
-      Math.round(Math.sqrt((3 * 8.314 * temperature) / 0.02018)) +
-      " m/s · Pressure " +
-      (temperature / 300).toFixed(2) +
-      " × pressure at 300 K"
-    );
-  };
-}
 function finish() {
   finished = true;
   playing = false;
@@ -106,7 +77,7 @@ function resetLab() {
   run.textContent = "Start";
   for (const input of controls)
     input.previousElementSibling.value = input.value + " " + input.dataset.unit;
-  update = { gravity, gas }[kind](controls.map((input) => Number(input.value)));
+  update = gravity(controls.map((input) => Number(input.value)));
   draw();
 }
 let frameId;

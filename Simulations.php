@@ -120,7 +120,7 @@ Physics and Math Simulations
     </div>
     
     <div class="col-md-4 mb-4">
-        <a href="http://phymath.com/Simulations/simplegas.php" class="text-decoration-none">
+        <a href="/?page=gas" class="text-decoration-none">
             <div class="card h-100 shadow-sm hover-shadow">
                 <img src="assets/img/thumbsgallery/gas simulation.png" class="card-img-top" alt="Gas Simulation">
                 <div class="card-body">

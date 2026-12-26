@@ -57,9 +57,10 @@ function cards($items){ ?>
 <?php if($page==='hopf'): ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=2">
 <?php endif;?>
-<?php if($page==='momentum'): ?>
+<?php if(in_array($page,['momentum','gas'],true)): ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>momentum.css?v=3">
 <?php endif;?>
+<?php if($page==='gas'): ?><link rel="stylesheet" href="<?=PHYMATH_ASSETS?>gas.css"><?php endif;?>
 <title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
 <script defer src="<?=PHYMATH_ASSETS?>ui.js"></script>
@@ -114,7 +115,7 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 <div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Practice questions'=>'?page=practice']);?></div>
 </section>
 <?php else: ?>
-<section class="wrap section inner<?=$page==='hopf'?' explorer':($page==='momentum'?' momentum':'')?>">
+<section class="wrap section inner<?=$page==='hopf'?' explorer':(in_array($page,['momentum','gas'],true)?' momentum':'')?>">
 <a href="./">PhyMath</a> / <?=htmlspecialchars($pages[$page])?>
 <h1><?=htmlspecialchars($pages[$page])?></h1>
 <?php if($page==='labs'): ?>
@@ -123,6 +124,7 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 <?php elseif($page==='hopf'): ?>
 <?php require __DIR__.'/hopf.php'; ?>
 <?php elseif($page==='momentum'): require __DIR__.'/momentum.php';
+elseif($page==='gas'): require __DIR__.'/gas.php';
 elseif(isset($labs[$page])): require __DIR__.'/lab.php';
 elseif(in_array($page,['papers','lesson','practice'],true)): require __DIR__.'/'.$page.'.php';
 elseif($page==='learn'): links($resources);

@@ -1,0 +1,46 @@
+.gas .transport {
+  padding-top: 8px;
+}
+#wind {
+  border: 1px solid #7294bb;
+  color: white;
+}
+.gas #metrics dd {
+  font-weight: 600;
+}
+.gas-key {
+  font-size: 14px;
+}
+.collision-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 10px 0;
+}
+.collision-switch input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--link);
+}
+#repeat {
+  width: 100%;
+  height: 40px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 600;
+}
+@media (max-width: 970px) {
+  .gas .collision-switch,
+  .gas #repeat {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 420px) {
+  #wind {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+}
