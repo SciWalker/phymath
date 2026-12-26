@@ -58,12 +58,12 @@ Physics and Math Simulations
 </p>
 <div class="row">
     <div class="col-md-4 mb-4">
-        <a href="http://phymath.com/Simulations/simplemomentum.php" class="text-decoration-none">
+        <a href="/?page=momentum" class="text-decoration-none">
             <div class="card h-100 shadow-sm hover-shadow">
                 <img src="assets/img/thumbsgallery/momentum-simulation.png" class="card-img-top" alt="Momentum and Collision Simulation">
                 <div class="card-body">
                     <h5 class="card-title">Momentum and Collision Simulation</h5>
-                    <p class="card-text">Explore the principles of momentum and collisions in this interactive simulation.</p>
+                    <p class="card-text">Explore collisions and angular momentum with a skater and a satellite.</p>
                 </div>
             </div>
         </a>

@@ -2,7 +2,7 @@
 if (!defined('PHYMATH_ASSETS')) define('PHYMATH_ASSETS', '');
 $nav=['learn'=>'Learn','labs'=>'Simulations','practice'=>'Practice','papers'=>'Past papers','about'=>'About'];
 $labs=[
- 'momentum'=>['Conservation of momentum','Mechanics','Can a lighter ball reverse a heavier one?'],
+ 'momentum'=>['Conservation of momentum','Mechanics','Explore collisions, spinning skaters and satellite reaction wheels.'],
  'gravity'=>['Orbital gravity','Gravitation','How fast must a satellite move to stay in orbit?'],
  'gas'=>['Gas molecules','Thermal physics','What changes when you heat a gas?'],
  'hopf'=>['Hopf fibration','Geometry','How can circles fill three-dimensional space?']
@@ -57,6 +57,9 @@ function cards($items){ ?>
 <?php if($page==='hopf'): ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=2">
 <?php endif;?>
+<?php if($page==='momentum'): ?>
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>momentum.css">
+<?php endif;?>
 <title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
 <script defer src="<?=PHYMATH_ASSETS?>ui.js"></script>
@@ -89,7 +92,9 @@ gtag('config', 'G-Q5RQGZZVX2');
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">☰</button>
 </div></div></header>
 <dialog aria-label="Search PhyMath"><form method="dialog"><input type="search" placeholder="Search PhyMath" aria-label="Search PhyMath" autofocus><button aria-label="Close">×</button></form>
-<div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]=destination($id);links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</p></dialog>
+<div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]=destination($id);$index['Angular momentum · Ice skater']='?page=momentum&mode=skater';
+$index['Angular momentum · Satellite reaction wheel']='?page=momentum&mode=satellite';
+links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</p></dialog>
 <main>
 <?php if($page==='home'): ?>
 <section class="hero"><div class="wrap split">
@@ -109,7 +114,7 @@ gtag('config', 'G-Q5RQGZZVX2');
 <div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Practice questions'=>'?page=practice']);?></div>
 </section>
 <?php else: ?>
-<section class="wrap section inner<?=$page==='hopf'?' explorer':''?>">
+<section class="wrap section inner<?=$page==='hopf'?' explorer':($page==='momentum'?' momentum':'')?>">
 <a href="./">PhyMath</a> / <?=htmlspecialchars($pages[$page])?>
 <h1><?=htmlspecialchars($pages[$page])?></h1>
 <?php if($page==='labs'): ?>
@@ -117,7 +122,8 @@ gtag('config', 'G-Q5RQGZZVX2');
 <?php cards($labs);?><p hidden id="empty">No experiments found.</p>
 <?php elseif($page==='hopf'): ?>
 <?php require __DIR__.'/hopf.php'; ?>
-<?php elseif(isset($labs[$page])): require __DIR__.'/lab.php';
+<?php elseif($page==='momentum'): require __DIR__.'/momentum.php';
+elseif(isset($labs[$page])): require __DIR__.'/lab.php';
 elseif(in_array($page,['papers','lesson','practice'],true)): require __DIR__.'/'.$page.'.php';
 elseif($page==='learn'): links($resources);
 else: require __DIR__.'/content.php'; endif;?>

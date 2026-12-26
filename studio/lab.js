@@ -21,38 +21,6 @@ function label(text, x, y) {
   pen.textAlign = "center";
   pen.fillText(text, x, y);
 }
-function momentum([a, b, u, v]) {
-  const p = a * u + b * v,
-    hit = 4 / (u - v);
-  const left = (2 * p) / (a + b) - u,
-    right = (2 * p) / (a + b) - v;
-  // Scale the track so the faster incoming ball always starts in view.
-  const scale = 65;
-  return () => {
-    const t = Math.min(hit, time),
-      after = Math.max(0, time - hit);
-    const x = 330 + scale * (u * (t - hit) + left * after),
-      y = 390 + scale * (v * (t - hit) + right * after);
-    pen.fillStyle = "#6883b6";
-    pen.fillRect(0, 220, 720, 2);
-    for (let i = 0; i < 720; i += 13) pen.fillRect(i, 222, 1, i % 65 ? 6 : 14);
-    dot(x, 190, 30, "#367aff");
-    dot(y, 190, 30, "#ff8e34");
-    label(a + " kg", x, 134);
-    label(b + " kg", y, 134);
-    label(time < hit ? "Before impact" : "After impact", 360, 60);
-    label("Blue   " + (time < hit ? u : left).toFixed(2) + " m/s", 177, 305);
-    label("Orange   " + (time < hit ? v : right).toFixed(2) + " m/s", 531, 305);
-    if (x < 48 || y > 672 || time >= hit + 5) finish();
-    return (
-      "Total momentum   " +
-      p +
-      " kg·m/s   ·   Kinetic energy   " +
-      ((a * u * u + b * v * v) / 2).toFixed(2) +
-      " J"
-    );
-  };
-}
 function gravity([speed]) {
   const mu = 398600,
     dt = 2;
@@ -138,9 +106,7 @@ function resetLab() {
   run.textContent = "Start";
   for (const input of controls)
     input.previousElementSibling.value = input.value + " " + input.dataset.unit;
-  update = { momentum, gravity, gas }[kind](
-    controls.map((input) => Number(input.value)),
-  );
+  update = { gravity, gas }[kind](controls.map((input) => Number(input.value)));
   draw();
 }
 let frameId;

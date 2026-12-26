@@ -1,0 +1,282 @@
+.momentum {
+  padding-top: 30px;
+}
+.momentum h1 {
+  font-size: clamp(34px, 4.3vw, 58px);
+  margin: 14px 0 24px;
+}
+.mode-links,
+.playbar,
+.status {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.mode-links {
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.mode-links a {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 9px 16px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.mode-links [aria-current] {
+  background: var(--navy);
+  color: var(--mint);
+}
+.momentum .lead {
+  font-size: clamp(17px, 2vw, 22px);
+  margin-bottom: 20px;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 22px;
+  align-items: start;
+}
+.stage {
+  background: #08162c;
+  border-radius: 18px;
+  color: #f1f6ff;
+  overflow: hidden;
+}
+.status {
+  justify-content: space-between;
+  padding: 16px 22px;
+  font: 14px Inter;
+  background: #0d203d;
+}
+.status strong {
+  color: var(--mint);
+  font-weight: 550;
+}
+.stage #scene {
+  border-radius: 0;
+  margin: 0;
+  background: #08162c;
+}
+.transport {
+  padding: 3px 20px 16px;
+}
+#scrub {
+  width: 100%;
+  padding: 0;
+  margin: 0 0 8px;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+.playbar button {
+  height: 38px;
+  font-size: 14px;
+  width: auto;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+#run {
+  width: 88px;
+}
+#rewind {
+  font-size: 22px;
+  border: 1px solid #ffffff35;
+  width: 38px;
+  padding: 0;
+}
+#clock {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #dbeafe;
+}
+#rate {
+  margin: 0 0 0 auto;
+  padding: 6px;
+  background: #132b4a;
+  color: #fff;
+  width: auto;
+  border: 1px solid #ffffff35;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.parameters {
+  display: grid;
+  gap: 14px;
+  border-radius: 18px;
+}
+.parameters h2,
+.analysis aside h2 {
+  font-size: 23px;
+}
+.parameters .playbar {
+  justify-content: space-between;
+}
+#restart {
+  color: var(--link);
+  font-weight: 600;
+  padding: 0 2px;
+  height: 30px;
+}
+.parameters label {
+  font-size: 14px;
+  font-weight: 550;
+}
+.parameters output {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.parameters input[type="range"] {
+  display: block;
+  margin: 8px 0 0;
+  cursor: pointer;
+}
+.parameters p {
+  font-size: 13px;
+  margin: 0;
+}
+.parameters select {
+  padding: 10px;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0 0;
+}
+#metrics div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+#metrics dt {
+  font-size: 13px;
+  color: var(--dim);
+}
+#metrics dd {
+  margin: 3px 0 0;
+  font: 600 20px Space;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+#metrics span {
+  font: 13px Inter;
+  color: var(--dim);
+  letter-spacing: 0;
+}
+.analysis {
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+  padding-top: 32px;
+}
+.analysis article h2,
+.analysis aside h2 {
+  margin: 10px 0 18px;
+}
+.analysis summary {
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+}
+.analysis details {
+  margin-bottom: 20px;
+}
+.formula {
+  line-height: 1.9;
+}
+@media (max-width: 970px) {
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .parameters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+  .parameters .playbar,
+  .parameters p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 620px) {
+  .mode-links {
+    gap: 5px;
+  }
+  .mode-links a {
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 9px 7px;
+  }
+  .momentum h1 {
+    font-size: clamp(30px, 8.5vw, 44px);
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  #metrics div {
+    padding: 9px;
+  }
+  #metrics dd {
+    font-size: 17px;
+  }
+  #metrics dt,
+  #metrics span {
+    font-size: 12px;
+  }
+  .status {
+    font-size: 12px;
+    padding: 12px;
+  }
+  .transport {
+    padding: 0 10px 10px;
+  }
+  .playbar {
+    gap: 5px;
+  }
+  #clock {
+    font-size: 12px;
+  }
+  #run {
+    width: 67px;
+    padding: 0;
+    font-size: 13px;
+  }
+  #rewind {
+    width: 32px;
+  }
+  #rate {
+    padding: 5px 2px;
+    font-size: 12px;
+  }
+  .parameters {
+    padding: 15px;
+    gap: 12px;
+  }
+  .parameters label {
+    font-size: 13px;
+  }
+  .parameters output {
+    float: none;
+    display: block;
+  }
+  .parameters label:first-of-type {
+    grid-column: 1/-1;
+  }
+  .analysis {
+    margin-top: 26px;
+  }
+}
+
+.mission {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 14px;
+}
+#aim {
+  color: var(--link);
+  font-weight: 600;
+}
+.connection {border-top:1px solid var(--line);padding-top:16px}
