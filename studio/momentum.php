@@ -45,6 +45,13 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
   <?php if($mode==='collision'): ?>
   <div class="mission"><button id="impact">Jump to impact</button><span id="time-scale"></span></div>
   <?php endif;?>
+  <?php if($mode==='skater'): ?>
+  <div class="pose-tools">
+    <button id="pose-start">Start pose</button>
+    <button id="pose-end">End pose</button>
+    <label><input type="checkbox" id="follow"> Follow skater</label>
+  </div>
+  <?php endif;?>
   <dl id="metrics" aria-label="Live measurements" aria-live="off"></dl>
  </div>
  <div class="panel parameters">
@@ -66,6 +73,8 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
   <?php endif; endforeach;?>
   <?php if($mode==='collision'): ?>
   <p>Type exact values or drag. Mass spans 0.01–100,000 kg on a logarithmic slider. Velocities run from −200 to +200 m/s, restitution from 0 to 1 and the gap from 0.1 to 100 m.</p>
+  <?php elseif($mode==='skater'): ?>
+  <p>Adjust either radius to preview that pose. Press Start or Replay to watch the whole spin. Select Follow skater to keep the shoulders level as the arms move.</p>
   <?php else: ?>
   <p>Drag the timeline to inspect any instant. Changing a parameter restarts the experiment.</p>
   <?php endif;?>
@@ -85,7 +94,7 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 <p>Watch the skater from above. The gold markers represent the same two masses throughout the spin. Pulling them closer to the axis reduces the moment of inertia I. With negligible external torque, angular momentum L stays constant, so angular velocity ω rises in magnitude.</p>
 <div class="panel formula">I = I<sub>body</sub> + 2mr²<br>L = Iω &nbsp; · &nbsp; K<sub>rotation</sub> = L²/(2I)</div>
 <p>The extra rotational energy comes from the work of pulling inward. A diver uses the same principle when tucking into a somersault and extending before entering the water.</p>
-<p>The model uses a rigid core and two equal point masses. Their radius changes steadily from 1 to 3 seconds. Radial kinetic energy is excluded. Positive spin is anticlockwise.</p>
+<p>The dashed ring marks the distance from the spin axis to each hand. The skater’s silhouette narrows to illustrate the tuck. In the calculation, body inertia stays fixed and only the two equal hand masses change radius. Their radius changes steadily from 1 to 3 seconds. Radial kinetic energy is excluded. Positive spin is anticlockwise.</p>
 <?php else: ?>
 <h2>Point a telescope at a star</h2>
 <p>NASA’s <a href="https://science.nasa.gov/mission/hubble/overview/faqs/">Hubble Space Telescope</a> uses four reaction wheels to turn about three axes. Here you control one axis of a simplified spacecraft. Watch the mint pointer relative to the stars and the gold wheel relative to the spacecraft.</p>
@@ -107,4 +116,4 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 <a class="row" href="?page=practice">Try a practice question →</a></aside>
 </div>
 <script defer src="<?=PHYMATH_ASSETS?>mechanics.js?v=2"></script>
-<script defer src="<?=PHYMATH_ASSETS?>momentum.js?v=2"></script>
+<script defer src="<?=PHYMATH_ASSETS?>momentum.js?v=3"></script>

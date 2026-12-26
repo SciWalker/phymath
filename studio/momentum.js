@@ -201,45 +201,70 @@
     ctx.save();
     ctx.translate(400, 200);
     const radius = 208 * s.r;
+    const reach = (s.r - 0.25) / 0.55;
+    const follow = $("#follow").checked;
+    // The moving reference mark keeps rotation visible in either camera frame.
+    ctx.save();
+    if (follow) ctx.rotate(s.theta);
     for (const r of [52, 104, 156]) circle(0, 0, r, "#a7cbec35", 1.5);
     for (let i = 0; i < 60; i++) {
+      line(0, -184, 0, i % 5 === 0 ? -172 : -179, "#89aed0a0", 2);
       ctx.rotate(tau / 60);
-      line(0, -184, 0, i % 5 === 0 ? -171 : -179, "#89aed0a0", 2);
     }
+    line(0, -193, 0, -169, white, 4);
+    ctx.restore();
     ctx.setLineDash([6, 6]);
     circle(0, 0, radius, "#ffc46baa", 2);
     ctx.setLineDash([]);
-    ctx.rotate(-s.theta);
+    if (!follow) ctx.rotate(-s.theta);
     ctx.lineCap = "round";
+
+    // Top view. Elbows drop toward the ribs as arms fold, shortening their
+    // projected lengths. Both hand centres stay exactly r from the spin axis.
+    const tuck = 1 - reach;
+    const handAngle = (tuck * Math.PI) / 3;
+    const handX = radius * Math.cos(handAngle);
+    const handY = -radius * Math.sin(handAngle);
+    const bodyScale = 0.61 + 0.39 * reach;
+    const shoulder = 42 * bodyScale;
+    const elbowX = (handX + shoulder) / 2 + 17 * tuck;
+    const elbowY = 5 + 16 * Math.sin(Math.PI * reach);
+    const sleeve = 14 + 8 * bodyScale;
     for (const sign of [-1, 1]) {
-      // Two equal-length arm segments fold as the hands move inward.
-      const shoulder = 36,
-        handY = -Math.min(47, (167 - radius) * 0.5);
-      const handX = Math.sqrt(radius ** 2 - handY ** 2),
-        dx = handX - shoulder;
-      const reach = Math.hypot(dx, handY);
-      const bend = Math.sqrt(66 ** 2 - reach ** 2 / 4) / reach;
-      const mid = shoulder + dx / 2 - handY * bend,
-        elbow = handY / 2 + dx * bend;
       for (const [width, color] of [
-        [25, "#08213b"],
-        [19, "#26969b"],
-        [7, mint],
+        [sleeve + 4, "#0a2740"],
+        [sleeve, "#15888e"],
+        [sleeve * 0.46, mint],
       ]) {
-        line(sign * shoulder, 0, sign * mid, elbow, color, width);
-        line(sign * mid, elbow, sign * handX, handY, color, width);
+        line(sign * shoulder, 0, sign * elbowX, elbowY, color, width);
+        line(sign * elbowX, elbowY, sign * handX, handY, color, width);
       }
-      sphere(sign * handX, handY, 11 + values[0], gold);
     }
+    ctx.save();
+    ctx.scale(bodyScale, bodyScale);
     ctx.beginPath();
-    ctx.ellipse(0, 0, 47, 30, 0, 0, tau);
-    ctx.fillStyle = "#29bcb4";
+    ctx.ellipse(0, 0, 52, 34, 0, 0, tau);
+    const jacket = ctx.createLinearGradient(0, -34, 0, 34);
+    jacket.addColorStop(0, "#6ff6dc");
+    jacket.addColorStop(1, "#087986");
+    ctx.fillStyle = jacket;
     ctx.fill();
-    line(-29, -12, 0, -24, "#e4fffb", 4);
-    line(29, -12, 0, -24, "#e4fffb", 4);
+    for (const sign of [-1, 1]) {
+      line(sign * 39, -11, 0, -29, "#e4fffb", 4);
+      line(sign * 42, 9, 0, 26, "#125e77", 4);
+    }
+    ctx.restore();
+    // Head size changes only slightly as the skater tucks.
+    ctx.save();
+    const head = 0.85 + 0.15 * reach;
+    ctx.scale(head, head);
     circle(0, -6, 22, "#dd976f");
     circle(0, 1, 23, "#412f36");
     sphere(0, 19, 11, "#8b5961");
+    ctx.restore();
+    for (const sign of [-1, 1]) {
+      sphere(sign * handX, handY, 11 + values[0], gold);
+    }
     ctx.restore();
     text("Radius", 107, 175, gold);
     text(fmt(s.r) + " m", 107, 213, white, 28);
@@ -453,6 +478,9 @@
         clockText(model.duration) +
         " s simulated";
     }
+    // Show the endpoint being adjusted. Starting playback from the final
+    // preview replays the complete motion, just like reaching the end.
+    if (mode === "skater" && activeSlider === inputs[3]) t = model.duration;
     scrub.max = model.duration;
     question();
     draw();
@@ -501,6 +529,7 @@
   $("#restart").onclick = () => {
     $("#preset").value = "0";
     $("#rate").value = "1";
+    if (mode === "skater") $("#follow").checked = false;
     preset();
   };
   $("#preset").onchange = preset;
@@ -542,6 +571,19 @@
         if (e.key === "Enter") input.blur();
       };
     });
-  } else inputs.forEach((input) => (input.oninput = custom));
+  } else inputs.forEach((input) => (input.oninput = () => custom(input)));
+  if (mode === "skater") {
+    $("#follow").onchange = draw;
+    $("#pose-start").onclick = () => {
+      pause();
+      t = 0;
+      draw();
+    };
+    $("#pose-end").onclick = () => {
+      pause();
+      t = model.duration;
+      draw();
+    };
+  }
   configure();
 })();

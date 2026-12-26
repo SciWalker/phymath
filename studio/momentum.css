@@ -337,3 +337,42 @@
     font-size: 11px;
   }
 }
+.pose-tools {
+  display: flex;
+  align-items: center;
+  margin: 12px 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pose-tools button {
+  font-size: 14px;
+  font-weight: 550;
+  width: auto;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 12px;
+}
+.pose-tools label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  margin-left: auto;
+  font-size: 14px;
+}
+.pose-tools input {
+  accent-color: var(--link);
+  margin: 0;
+  width: 17px;
+  height: 17px;
+}
+@media (max-width: 460px) {
+  .pose-tools button {
+    padding: 0 7px;
+  }
+  .pose-tools button,
+  .pose-tools label {
+    font-size: 12px;
+  }
+}
