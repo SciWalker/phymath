@@ -1,0 +1,176 @@
+.challenge {
+  margin-bottom: 52px;
+  scroll-margin-top: 20px;
+}
+.challenge [hidden] {
+  display: none !important;
+}
+.quiz-head,
+.quiz-actions,
+#track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quiz-head {
+  justify-content: space-between;
+  font-size: 15px;
+}
+#score,
+#experiment,
+.challenge summary {
+  color: var(--link);
+  font-weight: 600;
+}
+#track {
+  gap: 5px;
+  margin: 12px 0 22px;
+}
+#track span {
+  height: 6px;
+  background: var(--line);
+  flex: 1;
+  border-radius: 4px;
+}
+#track .current {
+  background: var(--link);
+}
+#track .correct {
+  background: #14b49c;
+}
+#track .miss {
+  background: #ef955a;
+}
+.question-grid {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.illustration {
+  background:
+    radial-gradient(#aed9f321 1px, transparent 1px) center/22px 22px,
+    radial-gradient(ellipse at center, #183769, #07132c);
+  color: #c6dbff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+#quiz-scene {
+  width: 100%;
+  max-width: 460px;
+  margin-bottom: 18px;
+}
+.question-body,
+#finish {
+  padding: clamp(20px, 3vw, 44px);
+  min-width: 0;
+}
+.challenge h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  margin: 10px 0 14px;
+}
+.challenge p {
+  margin: 10px 0 20px;
+}
+#choices {
+  display: grid;
+  gap: 10px;
+  scroll-margin-top: 18px;
+}
+#choices button {
+  width: 100%;
+  height: auto;
+  min-height: 54px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+#choices button span {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+#choices button:disabled {
+  cursor: default;
+  background: transparent;
+  color: var(--dim);
+  opacity: 1;
+}
+#choices button.correct {
+  background: #18b9971a;
+  border-color: #18b997;
+  color: var(--ink);
+}
+#choices button.miss {
+  background: #f2985f19;
+  border-color: #eb884c;
+  color: var(--ink);
+}
+.challenge summary {
+  cursor: pointer;
+  font-size: 15px;
+}
+.challenge details,
+#reveal {
+  margin-top: 20px;
+}
+.challenge .btn {
+  margin-top: 16px;
+  max-width: 100%;
+  height: auto;
+  min-height: 48px;
+}
+.challenge .btn:hover {
+  background: #52dacb;
+}
+#round,
+#finish {
+  scroll-margin-top: 14px;
+}
+.quiz-actions {
+  flex-wrap: wrap;
+}
+#review details {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.challenge [tabindex="-1"]:focus {
+  outline: none;
+}
+@media (max-width: 800px) {
+  .question-grid {
+    grid-template-columns: 1fr;
+  }
+  .illustration {
+    padding: 12px;
+    font-size: 13px;
+  }
+  #quiz-scene {
+    height: clamp(175px, 48vw, 215px);
+    margin: 0;
+  }
+  #choices button {
+    font-size: 15px;
+    padding: 10px;
+  }
+}

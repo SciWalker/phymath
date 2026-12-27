@@ -1,22 +1,35 @@
-<article><small>Mechanics · Momentum</small>
-<h2>Which way do the carts move?</h2>
-<p>A 2 kg cart moving right at 4 m/s sticks to a 3 kg cart moving left at 1 m/s. Ignore friction. What is their shared velocity?</p>
-<div id="answers" class="panel">
-<button class="row" type="button">1 m/s left</button>
-<button class="row" type="button" data-correct>1 m/s right</button>
-<button class="row" type="button">2.2 m/s right</button>
-</div>
-<p id="feedback" role="status"></p>
-<a href="?page=lesson" class="row">Review the derivation →</a>
-<a href="?page=momentum" class="row">Run an elastic collision →</a>
-<a href="/Quiz.php" class="row">More quizzes →</a>
-</article>
-<script>
-for(const choice of document.querySelectorAll('#answers button')){
- choice.onclick=()=>{
-   document.querySelector('#feedback').textContent=choice.hasAttribute('data-correct')
-     ?'Correct! Take right as positive. The total momentum is 8 − 3 = 5 kg·m/s. Divide by 5 kg to get +1 m/s.'
-     :'Try again. Take right as positive, subtract the leftward momentum and divide by the combined mass.';
- };
-}
-</script>
+<?php if(!defined('PHYMATH_ASSETS')) exit; ?>
+<section class="challenge" aria-label="Physics and mathematics quiz" data-no-auto-ads="inside">
+  <noscript>Enable JavaScript for the interactive quiz, or choose an exam set below.</noscript>
+  <div id="round" hidden>
+    <div class="quiz-head"><strong id="position"></strong><span id="score"></span></div>
+    <div id="track" aria-hidden="true"></div>
+    <div class="question-grid">
+      <div class="illustration">
+        <svg id="quiz-scene" viewBox="0 0 420 300" aria-hidden="true"></svg>
+        <span id="caption"></span>
+      </div>
+      <div class="question-body">
+        <small id="topic"></small>
+        <h2 id="prompt" tabindex="-1"></h2>
+        <p id="setup"></p>
+        <div id="choices" role="group" aria-labelledby="prompt"></div>
+        <details id="clue"><summary>Give me a hint</summary><p></p></details>
+        <div id="reveal" hidden>
+          <h3 id="verdict" tabindex="-1"></h3>
+          <p id="reason"></p>
+          <a id="experiment" target="_blank" rel="noopener"></a>
+          <button id="next" class="btn"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="finish" class="panel" hidden>
+    <small>Round complete</small>
+    <h2 tabindex="-1"></h2>
+    <p></p>
+    <div class="quiz-actions"><button class="btn" id="retry">Retry missed questions</button><button class="btn" id="again">Play again</button></div>
+    <div id="review"></div>
+  </div>
+</section>
+<script defer src="<?=PHYMATH_ASSETS?>quiz.js"></script>

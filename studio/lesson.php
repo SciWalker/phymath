@@ -13,5 +13,5 @@
 <div class="panel">Before impact &nbsp; 2(3) + 3(−1) = 3 kg·m/s<br>After impact &nbsp; 2(−1.8) + 3v₂ = 3<br>v₂ = (3 + 3.6) / 3 = +2.2 m/s</div>
 <p>The positive sign means the orange ball now travels to the right.</p>
 <a href="?page=momentum" class="btn">Run the collision →</a>
-<a class="row" href="?page=practice">Try a practice question →</a>
+<a class="row" href="/Quiz.php?start=skater">Try the spinning skater quiz →</a>
 </article>

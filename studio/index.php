@@ -1,6 +1,6 @@
 <?php
 if (!defined('PHYMATH_ASSETS')) define('PHYMATH_ASSETS', '');
-$nav=['learn'=>'Learn','labs'=>'Simulations','practice'=>'Practice','papers'=>'Past papers','about'=>'About'];
+$nav=['learn'=>'Learn','labs'=>'Simulations','quizzes'=>'Quiz','papers'=>'Past papers','about'=>'About'];
 $labs=[
  'hopf'=>['Hopf fibration','Geometry','How can circles fill three-dimensional space?'],
  'momentum'=>['Conservation of momentum','Mechanics','Explore collisions, spinning skaters and satellite reaction wheels.'],
@@ -12,12 +12,13 @@ foreach($labs as $id=>$lab) $pages[$id]=$lab[0];
 $destinations=require __DIR__.'/destinations.php';
 foreach($destinations as $id=>$item) $pages[$id]=$item['title'];
 $page=defined('PHYMATH_PAGE') ? PHYMATH_PAGE : ($_GET['page']??'home');
+if(in_array($page,['practice','quiz'],true)) $page='quizzes';
 if(!is_string($page)||!isset($pages[$page])) $page='home';
 $active=$page;
 if (isset($labs[$page])) $active='labs';
 if (in_array($page,['lesson','physics','maths','derivations','notes','apps','moon','fibonacci'],true)) $active='learn';
 if (in_array($page,['contact','tuition'],true)) $active='about';
-if ($page==='quizzes') $active='practice';
+
 function destination($id){
     global $destinations;
     return $destinations[$id]['url']??'?page='.$id;
@@ -54,6 +55,9 @@ function cards($items){ ?>
 <?php if(isset($destinations[$page])): ?><link rel="canonical" href="https://phymath.com<?=destination($page)?>"><?php endif;?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=3">
+<?php if($page==='quizzes'): ?>
+<link rel="stylesheet" href="<?=PHYMATH_ASSETS?>quiz.css">
+<?php endif;?>
 <?php if($page==='hopf'): ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>hopf.css?v=3">
 <?php endif;?>
@@ -106,7 +110,7 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 <div class="intro">
 <div class="label"><i></i> Interactive learning</div>
 <h1>Physics &amp; maths<br><em>in motion.</em></h1>
-<p>Explore ideas through interactive simulations, step-by-step explanations and A-Level practice.</p>
+<p>Explore ideas through interactive simulations, step-by-step explanations and challenging quizzes.</p>
 <div class="buttons"><a class="btn" href="?page=labs">Explore simulations <span>→</span></a>
 <a class="btn outline" href="?page=papers"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h4"/></svg>Past papers</a></div>
 </div><?php model();?></div></section>
@@ -116,7 +120,7 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 </section>
 <section class="wrap lower">
 <div><h2>Explore an idea</h2><?php links(array_slice($resources,0,3));?></div>
-<div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Practice questions'=>'?page=practice']);?></div>
+<div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Quiz'=>'/Quiz.php']);?></div>
 </section>
 <?php else: ?>
 <section class="wrap section inner<?=$page==='hopf'?' explorer':(in_array($page,['momentum','gas'],true)?' momentum':'')?>">
@@ -130,7 +134,7 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 <?php elseif($page==='momentum'): require __DIR__.'/momentum.php';
 elseif($page==='gas'): require __DIR__.'/gas.php';
 elseif(isset($labs[$page])): require __DIR__.'/lab.php';
-elseif(in_array($page,['papers','lesson','practice'],true)): require __DIR__.'/'.$page.'.php';
+elseif(in_array($page,['papers','lesson'],true)): require __DIR__.'/'.$page.'.php';
 elseif($page==='learn'): links($resources);
 else: require __DIR__.'/content.php'; endif;?>
 </section>

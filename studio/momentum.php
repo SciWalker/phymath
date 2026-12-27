@@ -113,7 +113,7 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 <aside class="panel"><small>Your settings</small><h2>Predict the result</h2>
 <p id="challenge"></p><details id="solution"><summary>Show the calculation</summary><p id="answer"></p></details>
 <a class="row" href="?page=lesson">Linear momentum lesson →</a>
-<a class="row" href="?page=practice">Try a practice question →</a></aside>
+<a class="row" href="/Quiz.php?start=skater">Try the spinning skater quiz →</a></aside>
 </div>
 <script defer src="<?=PHYMATH_ASSETS?>mechanics.js?v=2"></script>
 <script defer src="<?=PHYMATH_ASSETS?>momentum.js?v=3"></script>

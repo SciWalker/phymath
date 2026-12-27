@@ -13,7 +13,7 @@ return [
         'url' => '/online_tuition.php',
     ],
     'quizzes' => [
-        'title' => 'Quizzes',
+        'title' => 'Quiz',
         'url' => '/Quiz.php',
     ],
     'apps' => [

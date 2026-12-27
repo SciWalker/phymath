@@ -52,7 +52,8 @@ if (isset($library[$page])): ?>
 <div><h3><?=$name?></h3><p><?=$description?></p></div><span class="open">↗</span></a>
 <?php endforeach;?></div>
 <?php elseif ($page==='quizzes'): ?>
-<article><p class="lead">Choose a practice set or try a single question.</p>
-<?php links(['Momentum · one question'=>'/?page=practice','SPM Physics · Set 1'=>'/spm_physics_set1.php','SPM Mathematics · Set 1'=>'/quizzes/spm_mathematics_set1.php','Join the quiz generator waitlist'=>'https://docs.google.com/forms/d/e/1FAIpQLSea7OABQx3ZDG1wvdh4RrHIJHrIXRhnBY71naes-RQj7twP5g/viewform']);?>
+<?php require __DIR__.'/practice.php'; ?>
+<article><h2>Exam sets &amp; resources</h2>
+<?php links(['SPM Physics · Set 1'=>'/spm_physics_set1.php','SPM Mathematics · Set 1'=>'/quizzes/spm_mathematics_set1.php','Join the quiz generator waitlist'=>'https://docs.google.com/forms/d/e/1FAIpQLSea7OABQx3ZDG1wvdh4RrHIJHrIXRhnBY71naes-RQj7twP5g/viewform']);?>
 </article>
 <?php elseif ($page==='moon'||$page==='fibonacci'): require __DIR__.'/reading.php'; endif; ?>
