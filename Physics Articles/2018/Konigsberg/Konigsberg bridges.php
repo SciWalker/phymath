@@ -5,10 +5,11 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Konigsberg Bridge</title>
+  <title>Seven K&ouml;nigsberg Bridges</title>
+  <meta name="description" content="A drawing puzzle leads to the seven bridges of K&ouml;nigsberg, and to why some figures cannot be traced without repeating a line.">
+  <link rel="canonical" href="https://phymath.com/Physics%20Articles/2018/Konigsberg/Konigsberg%20bridges.php">
   <!-- Meta -->
   
-  <meta name="description" content="Seven Konigsberg Bridges">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -53,21 +54,21 @@ table, th, td {
 </header>
 
 
-<h1>Seven Konigsberg Bridges</h1>
+<h1>Seven K&ouml;nigsberg Bridges</h1>
 Let’s tackle the following puzzle below:
 Which of the figure below is impossible to be drawn either without lifting the pen from the paper or without tracing the same line more than once?
 <div class="row">
   <div class="column">
-    <button id="a" onclick="showWrong()"><img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 1a.png" alt="Snow" style="size:44%"></button>
+    <button id="a" onclick="showWrong()"><img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 1a.png" alt="Snow" style="size:44%"></button>
   </div>
   <div class="column">
-    <button id="b" onclick="showCorrect()"><img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 1b.png" alt="Forest" style="size:44%"></button>
+    <button id="b" onclick="showCorrect()"><img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 1b.png" alt="Forest" style="size:44%"></button>
   </div>
   <div class="column">
-    <button id="c" onclick="showWrong()"><img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 1c.png" alt="Mountains" style="size:44%"></button>
+    <button id="c" onclick="showWrong()"><img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 1c.png" alt="Mountains" style="size:44%"></button>
   </div>
     <div class="column">
-    <button id="d" onclick="showWrong()"><img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 1d.png" alt="Mountains" style="size:44%"></button>
+    <button id="d" onclick="showWrong()"><img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 1d.png" alt="Mountains" style="size:44%"></button>
   </div>
 </div>
 
@@ -104,12 +105,12 @@ Before we are going into details, let’s take a glance at the map of the seven 
 
 
 <div class="row">
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 2.jpg" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 2.jpg" alt="Snow" style="size:44%">
 </div>
 <p><b>Figure 2</b>:An old map depicting Königsberg,. The red lines circle the sevens bridges.</p>
 
 
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 3.jpg" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 3.jpg" alt="Snow" style="size:44%">
 <p><b>Figure 3</b>: A simplified version of the map.</p>
 
 
@@ -121,11 +122,11 @@ Before we are going into details, let’s take a glance at the map of the seven 
 </p>
 
 
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 4.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 4.png" alt="Snow" style="size:44%">
 <p><b>Figure 4</b>: Our final simplified version of the map.</p>
 It looks familiar, right? Yes, it is familiar to the pictures in the previous question. So our question now is : how to traverse all lines on the map in a single trip? 
 
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 5.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 5.png" alt="Snow" style="size:44%">
 <p><b>Figure 5</b>: Leonhard Euler(AD 1707-1873) was a Swiss mathematician, physicist, astronomer, logician and engineer who pioneered the development of several branches in mathematics, including infinitesimal calculus, graph theory, topology and analytic number theory. </p>
 
 
@@ -134,23 +135,23 @@ It looks familiar, right? Yes, it is familiar to the pictures in the previous qu
 
 
 <p>To understand Leonhard Euler’s solution in a simple way, let us start with a point.</p>
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 6.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 6.png" alt="Snow" style="size:44%">
 <p><b>Figure 6</b></p>
 
 <p>Any line traverses this point will yield another new line connected to the point as how the bridge is connected to the land.</p>
 .
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 7.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 7.png" alt="Snow" style="size:44%">
 <p><b>Figure 7</b></p>
 
 
 <p>Equivalently, for any <a class="link" href="https://en.wiktionary.org/wiki/unicursal">unicursal drawing</a>, if the point is neither a starting point nor an ending point, numbers of lines(N) connected to this point will always be an even number, no matter how many lines has traversed it.</p>
 
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 8.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 8.png" alt="Snow" style="size:44%">
 <p><b>Figure 8</b></p>
 
 <p>N is an odd number if and only if the point is the starting point or ending point.</p>
 
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 9.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 9.png" alt="Snow" style="size:44%">
 <p><b>Figure 9</b></p>
 <p>
 A point of which N is an odd number is known as an odd number point.
@@ -172,7 +173,7 @@ Here i will show you one.
 <h3>Try another question!</h3>
 <p>
 Jordan is a paperboy. Every morning, the newspaper lorry will unload newspaper to his hostel. Jordan’s job is to deliver newspaper all along the streets(blue lines in figure 10) in the town he lives, and back to the newspaper office(“F” in figure 10 ) to make a report after he has finished his job.  Suppose Jordan can choose a hostel to live among position A, B, C and D, which  is the most convenient place for him to do his job?</p>
-<img src="http://www.phymath.com/Physics Articles/2018/Konigsberg/figure 10.png" alt="Snow" style="size:44%">
+<img src="https://phymath.com/Physics Articles/2018/Konigsberg/figure 10.png" alt="Snow" style="size:44%">
 <p><b>Figure 10 </b></p>
 <p>
 Since you have studied the solution of the konigsberg’s bridges, you can find the answer easily now, isn’t it?

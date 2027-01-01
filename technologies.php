@@ -7,9 +7,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Technologies Articles</title>
+  <meta name="description" content="Articles and demos about near field communication, visual QR codes and object recognition in the browser.">
+  <link rel="canonical" href="https://phymath.com/technologies.php">
   <!-- Meta -->
   
-  <meta name="description" content="Technologies ">
   <meta name="author" content="Elijah Wong Wen Wei">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

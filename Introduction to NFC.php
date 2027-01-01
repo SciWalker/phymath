@@ -7,15 +7,15 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Introduction to Near Field Communication (NFC)</title>
+  <meta name="description" content="What near field communication (NFC) is, how it works, its advantages and how websites can use it through the Web NFC API.">
+  <link rel="canonical" href="https://phymath.com/Introduction%20to%20NFC.php">
   <!-- Meta -->
   
-  <meta name="description" content="Introduction to Near Field Communication">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 
   <meta property="og:url" content="https://phymath.com/lic_html/Introduction%to%NFC.php">
   <meta property="og:title" content="NFC Introduction">
-  <meta name="description" content="An introduction to NFC">
   <meta property="og:description" content="An introduction to NFC">
   <meta property="og:image" content="https://phymath.com/images/logo.png">
   <meta property="og:image:width" content="600">
@@ -89,7 +89,7 @@ NFC consumes far less power and, in the case of a active-passive communication, 
 
 <p>
     You may visit my page (
-<a class = "link"  href="https://www.phymath.com/NFC.php">www.phymath.com/NFC.php</a>
+<a class = "link"  href="https://phymath.com/NFC.php">www.phymath.com/NFC.php</a>
  ) for the demonstration of web NFC on android phone, please note that the web NFC is currently in development but there is an online community (see reference below) that is actively working on this.
 </p>
 

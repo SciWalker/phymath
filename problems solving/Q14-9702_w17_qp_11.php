@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Q14-9702_w17_qp_11</title>
+  <meta name="description" content="Worked solution to question 14 of the October/November 2017 A Level Physics paper 9702/11: balancing a two-wheeled motorised vehicle.">
+  <link rel="canonical" href="https://phymath.com/problems%20solving/Q14-9702_w17_qp_11.php">
   <!-- Meta -->
   
-  <meta name="description" content="The diagram shows a motorised vehicle for carrying one person,The vehicle has two wheels on one axle. The passenger stands on a platform between the wheels.The weight of the machine is 600 N. Its centre of mass is 200 mm in front of the axle. The wheel radius is 400 mm. How far and in which direction must the passenger move his centre of mass to maintain balance?">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

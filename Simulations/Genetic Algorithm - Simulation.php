@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Simulation - Genetic Algorithm</title>
+  <meta name="description" content="Watch simulated eaters evolve to find food more effectively over many generations in this genetic algorithm demo.">
+  <link rel="canonical" href="https://phymath.com/Simulations/Genetic%20Algorithm%20-%20Simulation.php">
   <!-- Meta -->
   
-  <meta name="description" content="simulation, genetic algorithm">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

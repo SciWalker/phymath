@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Hopf Fibration - Stereographic Projection</title>
+  <meta name="description" content="Explore the 3-sphere, the Hopf map and how stereographic projection turns the fibres into linked circles on nested tori.">
+  <link rel="canonical" href="https://phymath.com/Mathematics%20Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">
   <!-- Meta -->
   
-  <meta name="description" content="Hopf Fibration, One Qubit, Stereographic Projection, Three-sphere">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

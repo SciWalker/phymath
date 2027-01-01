@@ -5,10 +5,11 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Q14-9702_w17_qp_11</title>
+  <title>Q5-9702_w18_qp_11</title>
+  <meta name="description" content="Worked solution to question 5 of the October/November 2018 A Level Physics paper 9702/11: the uncertainty in a digital ammeter reading.">
+  <link rel="canonical" href="https://phymath.com/problems%20solving/Q5-9702_w18_qp_11.php">
   <!-- Meta -->
   
-  <meta name="description" content="A digital meter has an accuracy of 1%. The meter is used to measure the current in an electrical circuit. The reading on the meter varies between 3.04 A and 3.08 A. What is the value of the current, with its uncertainty?">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

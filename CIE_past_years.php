@@ -11,14 +11,14 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>CIE Physics Past Years</title>
+  <meta name="description" content="Cambridge International A Level Physics (9702) past papers from 2002 to 2018, listed by year.">
+  <link rel="canonical" href="https://phymath.com/CIE_past_years.php">
   <!-- Meta -->
   
-  <meta name="description" content="Past years">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
     <meta property="og:url" content="https://phymath.com/CIE_past_years.php">
   <meta property="og:title" content="List">
-  <meta name="description" content="List of past years">
   <meta property="og:description" content="list of past years">
   <meta property="og:image" content="https://phymath.com/images/mixspaceearth-smaller.png">
   <meta property="og:image:width" content="600">

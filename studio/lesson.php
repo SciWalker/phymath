@@ -12,6 +12,6 @@
 <p>In the experiment, the 2 kg blue ball moves at +3 m/s and the 3 kg orange ball at −1 m/s. After their elastic collision the blue ball moves at −1.8 m/s. Find the orange ball’s final velocity.</p>
 <div class="panel">Before impact &nbsp; 2(3) + 3(−1) = 3 kg·m/s<br>After impact &nbsp; 2(−1.8) + 3v₂ = 3<br>v₂ = (3 + 3.6) / 3 = +2.2 m/s</div>
 <p>The positive sign means the orange ball now travels to the right.</p>
-<a href="?page=momentum" class="btn">Run the collision →</a>
+<a href="<?=destination('momentum')?>" class="btn">Run the collision →</a>
 <a class="row" href="/Quiz.php?start=skater">Try the spinning skater quiz →</a>
 </article>

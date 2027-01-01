@@ -1,6 +1,8 @@
 <html>
 <head>
-<title>2016 Past Year Papers</title>
+<title>2016 CIE A Level Physics Past Year Papers</title>
+<meta name="description" content="Cambridge International A Level Physics (9702) past papers from 2016, with links to the available question papers, mark schemes and examiner reports.">
+<link rel="canonical" href="https://phymath.com/2016%20past%20year/2016.php">
 <link href="http://phymath.com/layout.css" rel="stylesheet"/>
 </head>
 <?php include("/home/sciwalker/public_html/header.html");?>

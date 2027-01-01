@@ -3,8 +3,9 @@
 <head>
   <!-- Title -->
   <title>Simple Gravity Simulation</title>
+  <meta name="description" content="A simple browser game about gravity: accelerate left, right and up to stay in the air.">
+  <link rel="canonical" href="https://phymath.com/Simulations/simplegravity.php">
   <!-- Meta -->
-  <meta name="description" content="Simple Gravity Simulation">
   <meta name="author" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

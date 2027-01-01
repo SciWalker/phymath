@@ -9,16 +9,16 @@
 
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Near Field Communication (NFC)</title>
+  <title>Web NFC Demo: Near Field Communication in the Browser</title>
+  <meta name="description" content="Try reading and writing NFC tags from Chrome on a compatible Android phone with this Web NFC demo.">
+  <link rel="canonical" href="https://phymath.com/NFC.php">
   <!-- Meta -->
   
-  <meta name="description" content="Near Field Communication">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 
   <meta property="og:url" content="https://phymath.com/NFC.php">
   <meta property="og:title" content="NFC">
-  <meta name="description" content="Web NFC demo page">
   <meta property="og:description" content="Web NFC demo page">
   <meta property="og:image" content="https://phymath.com/images/mixspaceearth-smaller.png">
   <meta property="og:image:width" content="600">
@@ -87,9 +87,8 @@ interface NFCReadingEvent : Event {
 
 
 <head>
-  <title>Near Field Communication with Browser</title>
-</head>
-<h2>Web NFC Demo Page</h2>
+  </head>
+<h1>Web NFC Demo Page</h1>
 <p>
     This is a Demo page for Web NFC functionalities.
     

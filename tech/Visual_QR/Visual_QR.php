@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Visual QR</title>
+  <meta name="description" content="How visual QR codes combine a scannable code with an image or logo.">
+  <link rel="canonical" href="https://phymath.com/tech/Visual_QR/Visual_QR.php">
   <!-- Meta -->
   
-  <meta name="description" content="Visual QR">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

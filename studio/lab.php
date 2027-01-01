@@ -19,5 +19,5 @@ $notes=[
 <div class="buttons"><button class="btn" id="run">Start</button><button class="btn" id="restart">Reset</button></div>
 <p><?=$notes[$page]?></p></div>
 </div>
-<?php links(['More simulations'=>'?page=labs']);?>
+<?php links(['More simulations'=>destination('labs')]);?>
 <script defer src="<?=PHYMATH_ASSETS?>lab.js?v=2"></script>

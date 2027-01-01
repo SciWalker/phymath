@@ -7,10 +7,11 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
 	<!-- Title -->
-	<title>Conservation of Momentum</title>
+	<title>Interesting Facts About the Principle of Conservation of Momentum</title>
+	<meta name="description" content="How could a stranded astronaut get back to the space station? A worked look at the principle of conservation of momentum.">
+	<link rel="canonical" href="https://phymath.com/Principle%20of%20conservation%20of%20momentum.php">
 	<!-- Meta -->
 	
-	<meta name="description" content="Principles of conservation of momentum">
 	<meta name="author" content="Elijah Wong">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 	<!-- Favicon -->

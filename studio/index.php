@@ -1,5 +1,5 @@
 <?php
-if (!defined('PHYMATH_ASSETS')) define('PHYMATH_ASSETS', '');
+if (!defined('PHYMATH_ASSETS')) define('PHYMATH_ASSETS', '/studio/');
 $nav=['learn'=>'Learn','labs'=>'Simulations','quizzes'=>'Quiz','papers'=>'Past papers','about'=>'About'];
 $labs=[
  'hopf'=>['Hopf fibration','Geometry','How can circles fill three-dimensional space?'],
@@ -11,17 +11,31 @@ $pages=['home'=>'Physics & mathematics','lesson'=>'Momentum explained']+$nav;
 foreach($labs as $id=>$lab) $pages[$id]=$lab[0];
 $destinations=require __DIR__.'/destinations.php';
 foreach($destinations as $id=>$item) $pages[$id]=$item['title'];
-$page=defined('PHYMATH_PAGE') ? PHYMATH_PAGE : ($_GET['page']??'home');
-if(in_array($page,['practice','quiz'],true)) $page='quizzes';
-if(!is_string($page)||!isset($pages[$page])) $page='home';
+$sections=require __DIR__.'/sections.php';
+$page=defined('PHYMATH_PAGE') ? PHYMATH_PAGE : 'home';
+$missing=false;
+if(!defined('PHYMATH_PAGE') && isset($_GET['page'])){
+    // Old ?page= links move permanently to the page's own address. Unknown ones are not found.
+    $old=$_GET['page'];
+    if(in_array($old,['practice','quiz'],true)) $old='quizzes';
+    if(is_string($old) && isset($pages[$old])){
+        $query=http_build_query(array_diff_key($_GET,['page'=>true]));
+        header('Location: '.destination($old).($query===''?'':'?'.$query),true,301);
+        exit;
+    }
+    http_response_code(404);
+    $missing=true;
+    $page='missing';
+}
+$heading=$missing?'Page not found':$pages[$page];
 $active=$page;
 if (isset($labs[$page])) $active='labs';
 if (in_array($page,['lesson','physics','maths','derivations','notes','apps','moon','fibonacci'],true)) $active='learn';
 if (in_array($page,['contact','tuition'],true)) $active='about';
 
 function destination($id){
-    global $destinations;
-    return $destinations[$id]['url']??'?page='.$id;
+    global $destinations,$sections;
+    return $destinations[$id]['url']??$sections[$id]['url'];
 }
 $resources=[];
 foreach(['lesson','moon','fibonacci','physics','maths','derivations','notes','apps'] as $id){
@@ -33,7 +47,7 @@ function links($list){
 function model(){ ?>
 <div class="model">
 <canvas id="fibres" tabindex="0" aria-label="Linked Hopf circles. Drag or use arrow keys to rotate."></canvas>
-<a class="caption" href="?page=hopf"><span>FIG. 01</span> Hopf fibration ↗</a>
+<a class="caption" href="<?=destination('hopf')?>"><span>FIG. 01</span> Hopf fibration ↗</a>
 <div class="tools"><button id="rotate" aria-label="Pause rotation">Ⅱ</button><button id="reset" aria-label="Reset orientation">↺</button></div>
 </div><script defer src="<?=PHYMATH_ASSETS?>fibres.js"></script>
 <?php }
@@ -51,8 +65,12 @@ function cards($items){ ?>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<?php if(defined('PHYMATH_PAGE')): ?><base href="/"><?php endif;?>
-<?php if(isset($destinations[$page])): ?><link rel="canonical" href="https://phymath.com<?=destination($page)?>"><?php endif;?>
+<?php if($missing): ?>
+<meta name="robots" content="noindex">
+<?php else: ?>
+<link rel="canonical" href="https://phymath.com<?=destination($page)?>">
+<meta name="description" content="<?=htmlspecialchars(($destinations[$page]??$sections[$page])['description'])?>">
+<?php endif;?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>style.css?v=3">
 <?php if($page==='quizzes'): ?>
@@ -65,12 +83,12 @@ function cards($items){ ?>
 <link rel="stylesheet" href="<?=PHYMATH_ASSETS?>momentum.css?v=3">
 <?php endif;?>
 <?php if($page==='gas'): ?><link rel="stylesheet" href="<?=PHYMATH_ASSETS?>gas.css"><?php endif;?>
-<title><?=htmlspecialchars($pages[$page])?> · PhyMath</title>
+<title><?=htmlspecialchars($heading)?> · PhyMath</title>
 <script>try{document.documentElement.classList.toggle('dark',localStorage.theme==='dark')}catch{}</script>
 <script defer src="<?=PHYMATH_ASSETS?>ui.js"></script>
 <?php
-// Load Auto ads on every production page. Keep local previews ad-free.
-if (in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['phymath.com','www.phymath.com'], true)): ?>
+// Load Auto ads on every production page except 404s. Keep local previews ad-free.
+if (!$missing && in_array(strtolower($_SERVER['HTTP_HOST'] ?? ''), ['phymath.com','www.phymath.com'], true)): ?>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8733815049329161" crossorigin="anonymous"></script>
 <?php if (isset($destinations[$page])): ?>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q5RQGZZVX2"></script>
@@ -89,7 +107,7 @@ gtag('config', 'G-Q5RQGZZVX2');
 $homeExclusion = $page === 'home' ? ' data-no-auto-ads="all"' : '';
 ?>
 <header<?=$homeExclusion?>><div class="wrap bar">
-<a class="brand" href="./">
+<a class="brand" href="/">
   <img src="/assets/img/logo/logo-phymath.jpg" width="1000" height="301" alt="PhyMath — Science and Tech Resources">
 </a>
 <nav id="nav"><?php foreach($nav as $id=>$title): ?>
@@ -101,8 +119,8 @@ $homeExclusion = $page === 'home' ? ' data-no-auto-ads="all"' : '';
 <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">☰</button>
 </div></div></header>
 <dialog aria-label="Search PhyMath"<?=$homeExclusion?>><form method="dialog"><input type="search" placeholder="Search PhyMath" aria-label="Search PhyMath" autofocus><button aria-label="Close">×</button></form>
-<div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]=destination($id);$index['Angular momentum · Ice skater']='?page=momentum&mode=skater';
-$index['Angular momentum · Satellite reaction wheel']='?page=momentum&mode=satellite';
+<div id="results"><?php $index=[];foreach($pages as $id=>$title)$index[$title]=destination($id);$index['Angular momentum · Ice skater']=destination('momentum').'?mode=skater';
+$index['Angular momentum · Satellite reaction wheel']=destination('momentum').'?mode=satellite';
 links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</p></dialog>
 <main>
 <?php if($page==='home'): ?>
@@ -111,22 +129,25 @@ links($index);?></div><p hidden>No matches. Try “gravity” or “papers”.</
 <div class="label"><i></i> Interactive learning</div>
 <h1>Physics &amp; maths<br><em>in motion.</em></h1>
 <p>Explore ideas through interactive simulations, step-by-step explanations and challenging quizzes.</p>
-<div class="buttons"><a class="btn" href="?page=labs">Explore simulations <span>→</span></a>
-<a class="btn outline" href="?page=papers"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h4"/></svg>Past papers</a></div>
+<div class="buttons"><a class="btn" href="<?=destination('labs')?>">Explore simulations <span>→</span></a>
+<a class="btn outline" href="<?=destination('papers')?>"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM14 3v6h5M9 13h6M9 17h4"/></svg>Past papers</a></div>
 </div><?php model();?></div></section>
 <section class="wrap section">
-<div class="heading"><h2>Featured experiments</h2><a href="?page=labs">All simulations <span>→</span></a></div>
+<div class="heading"><h2>Featured experiments</h2><a href="<?=destination('labs')?>">All simulations <span>→</span></a></div>
 <?php cards($labs);?>
 </section>
 <section class="wrap lower">
 <div><h2>Explore an idea</h2><?php links(array_slice($resources,0,3));?></div>
-<div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>'?page=papers','Physics notes'=>destination('notes'),'Quiz'=>'/Quiz.php']);?></div>
+<div><h2>Prepare for exams</h2><?php links(['A-Level past papers'=>destination('papers'),'Physics notes'=>destination('notes'),'Quiz'=>'/Quiz.php']);?></div>
 </section>
 <?php else: ?>
 <section class="wrap section inner<?=$page==='hopf'?' explorer':(in_array($page,['momentum','gas'],true)?' momentum':'')?>">
-<a href="./">PhyMath</a> / <?=htmlspecialchars($pages[$page])?>
-<h1><?=htmlspecialchars($pages[$page])?></h1>
-<?php if($page==='labs'): ?>
+<a href="/">PhyMath</a> / <?=htmlspecialchars($heading)?>
+<h1><?=htmlspecialchars($heading)?></h1>
+<?php if($missing): ?>
+<p class="lead">There is no page at this address. It may have moved, or the link may be wrong.</p>
+<?php links(['Home'=>'/','All topics'=>destination('learn'),'Simulations'=>destination('labs'),'A-Level papers'=>destination('papers')]); ?>
+<?php elseif($page==='labs'): ?>
 <input type="search" id="filter" placeholder="Filter by topic or experiment" aria-label="Filter experiments">
 <?php cards($labs);?><p hidden id="empty">No experiments found.</p>
 <?php elseif($page==='hopf'): ?>

@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
 	<!-- Title -->
 	<title>Dimensions and Dimensional Analysis</title>
+	<meta name="description" content="What the dimensions of a physical quantity are, the symbols for the fundamental dimensions and how to use dimensional analysis.">
+	<link rel="canonical" href="https://phymath.com/dimensions-and-dimensional-analysis.php">
 	<!-- Meta -->
 	
-	<meta name="description" content="">
 	<meta name="author" content="">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 	<!-- Favicon -->
@@ -124,7 +125,8 @@ table, th, td {
     border: 1px solid black;
 }
 </style>
-</header><header><strong>Dimensions</strong>
+</header><h1>Dimensions and Dimensional Analysis</h1>
+<header><strong>Dimensions</strong>
 1.) A dimension is an abstract quantity of which it describes how a physical quantity is constituted by the
 fundamental physical quantities.
 2.) For example, the dimension of length is L whereas the dimension of area is $ L^2 $.

@@ -28,3 +28,15 @@ deployment:
     - /bin/cp Contact.php $DEPLOYPATH_ORIGINAL
     - /bin/cp About.php online_tuition.php "Math Articles List.php" Derivations.php "$DEPLOYPATH_ORIGINAL"
     - /bin/cp lecture_notes/notes.php "$DEPLOYPATH_ORIGINAL/lecture_notes/"
+    - /bin/cp learn.php labs.php past-papers.php momentum-explained.php hopf-fibration.php conservation-of-momentum.php orbital-gravity.php gas-molecules.php $DEPLOYPATH_ORIGINAL
+    - /bin/cp robots.txt sitemap.xml $DEPLOYPATH_ORIGINAL
+    - /bin/cp mathematics.php "kinematic equations.php" "Principle of conservation of momentum.php" "physical quantities and units.php" dimensions-and-dimensional-analysis.php "$DEPLOYPATH_ORIGINAL"
+    - /bin/cp "small angle approximation.php" formula-derivation-metre-rule-balanced-curved-surface.php "Change of the Equilibrium Position of a Pivoted Wooden Strip When a Horizontal Force is Applied.php" "$DEPLOYPATH_ORIGINAL"
+    - /bin/cp CIE_past_years.php CIE_maths_past_years.php technologies.php "Introduction to NFC.php" NFC.php WebNFC_v0.html "problems solving.php" "$DEPLOYPATH_ORIGINAL"
+    - /bin/cp "problems solving"/*.php "$DEPLOYPATH_ORIGINAL/problems solving/"
+    - /bin/cp "quiz html/spm physics paper(set 1).html" "$DEPLOYPATH_ORIGINAL/quiz html/"
+    - /bin/cp lecture_notes/*.html "$DEPLOYPATH_ORIGINAL/lecture_notes/"
+    - /bin/cp tech/Visual_QR/Visual_QR.php $DEPLOYPATH/Visual_QR/
+    - /bin/cp tech/app/object_detection.html $DEPLOYPATH/app/
+    - /bin/cp tech/tensorflow/object_recognition_mobilenet.php $DEPLOYPATH/tensorflow/
+    - for y in 20*" past year"; do /bin/cp "$y"/*.php "$DEPLOYPATH_ORIGINAL/$y/"; done

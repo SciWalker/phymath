@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Hopf Fibration - Single Qubit</title>
+  <meta name="description" content="How the Hopf fibration describes the geometry of a single qubit and its relation to quantum states.">
+  <link rel="canonical" href="https://phymath.com/Physics%20Articles/2019/Hopf%20Fibration%20and%20Single%20Qubit.php">
   <!-- Meta -->
   
-  <meta name="description" content="Hopf Fibration and its relation to the quantum states">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -54,7 +55,7 @@ table, th, td {
 
 <h1>Hopf Fibration and Its Relation to Quantum State</h1>
 
-This article is a continuation of the <a class="link" href ="https://www.phymath.com/Mathematics%20Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">previous article</a> , now we will explore more about the geometry of single qubit using the tool of Hopf fibration.
+This article is a continuation of the <a class="link" href ="https://phymath.com/Mathematics%20Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">previous article</a> , now we will explore more about the geometry of single qubit using the tool of Hopf fibration.
 The space of a single qubit is a two-dimensional complex Hilbert space, which renders the visualization of the space a non-trivial task. However, by reducing the Hilbert space into Hopf bundle and study its constituent vectors in base space and total space, it is possible to describe the geometrical structure and even visualize it.
 
 <div class="row" style="display: flex; align-items: stretch; min-height: 300px;">

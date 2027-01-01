@@ -3,6 +3,7 @@
 <head>
   <!-- Title -->
   <title>Collision Simulations</title>
+  <link rel="canonical" href="https://phymath.com/Simulations/simplemomentum.php">
   <!-- Meta -->
   <meta name="description" content="Simulations of Collision and Momentum">
   <meta name="author" content="Elijah Wong">

@@ -32,4 +32,4 @@
     <div id="review"></div>
   </div>
 </section>
-<script defer src="<?=PHYMATH_ASSETS?>quiz.js"></script>
+<script defer src="<?=PHYMATH_ASSETS?>quiz.js?v=2"></script>

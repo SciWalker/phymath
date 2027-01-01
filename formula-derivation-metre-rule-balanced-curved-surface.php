@@ -7,21 +7,22 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Formula Derivation - Ruler Balanced on Curved Surface</title>
+  <meta name="description" content="Derivation of the formula behind an A Level Physics practical in which a loaded metre rule balances on a curved surface.">
+  <link rel="canonical" href="https://phymath.com/formula-derivation-metre-rule-balanced-curved-surface.php">
   <!-- Meta -->
   
-  <meta name="description" content="Formula Derivation of Ruler Balanced on Curved Surface">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
   <link href="favicon.html" rel="shortcut icon">
   <!-- Bootstrap Core CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/bootstrap.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/bootstrap.css" rel="stylesheet">
   <!-- Template CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/animate.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/font-awesome.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/nexus.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/responsive.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/custom.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/animate.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/font-awesome.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/nexus.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/responsive.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/custom.css" rel="stylesheet">
   <!-- Google Fonts-->
   <link href="https://fonts.googleapis.com/css?family=Lato:400,300" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css">
@@ -52,6 +53,7 @@ table, th, td {
 }
 </style>
 </header>
+<h1>Formula Derivation: Metre Rule Balanced on a Curved Surface</h1>
 In the A level physics practical, it was a common practice for the examiners to hide the exact form of the formula related to the experiment from the students. In most of the experiments, the students would only know the formula in the general form of equation y=ma+b, where a is the x value, m is the gradient, and b is the y-intercept. Therefore, it was almost impossible for the students to understand how a measured physical quantity is related to another quantity in a precise manner. This is to prevent students from calculating the values without really working on the experiment, however, it jeopardizes the students' opportunity to appreciate the beauty of mathematics that underlies the physical equation. So, I would like to make a series of the derivations of the physics formula in the practical question.
 
 Here is the excerpt of one of the past years (<a class = "link" href="https://drive.google.com/file/d/1k55qdJKNZFrWtrNK9G6l9u7UVzonEkmn">9702_w10_qp_34.pdf</a>):

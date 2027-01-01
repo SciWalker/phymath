@@ -5,10 +5,11 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
 	<!-- Title -->
-	<title>Physical Quantities and Units</title>
+	<title>Sum of n&sup2;: Step-by-Step Derivation</title>
+	<meta name="description" content="A step-by-step derivation of the formula for the sum of the first n squares, extended to sums of higher integer powers.">
+	<link rel="canonical" href="https://phymath.com/mathematics.php">
 	<!-- Meta -->
 	
-	<meta name="description" content="Physical quantities and units">
 	<meta name="author" content="Elijah Wong">
 	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
 	<!-- Favicon -->

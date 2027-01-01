@@ -5,10 +5,11 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Review of *Oppenheimer* Film</title>
+  <title>Review of Oppenheimer: Where Physics and Leadership Meet</title>
+  <meta name="description" content="A review of Christopher Nolan&#8217;s Oppenheimer and its portrait of physics and leadership.">
+  <link rel="canonical" href="https://phymath.com/Physics%20Articles/2023/Review%20on%20Oppenheimer%20Film.php">
   <!-- Meta -->
   
-  <meta name="description" content="Review of the film Oppenheimer">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

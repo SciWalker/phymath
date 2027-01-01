@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Small Angle Approximation</title>
+  <meta name="description" content="Why sin &theta; is close to &theta; for small angles, with an interactive check and examples of its use in A Level Physics derivations.">
+  <link rel="canonical" href="https://phymath.com/small%20angle%20approximation.php">
   <!-- Meta -->
   
-  <meta name="description" content="small angle approximation">
   <meta name="author" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -93,7 +94,7 @@ As you may see from there, if $\theta$ is less than 1, the second term onward wo
 \end{align}
 One of the examples of this method is the derivation of $ax/D=n\lambda$. When we were able to derive until the part where $n \lambda =a \sin(\theta)$, we need to apply small angle approximation and get to $n \lambda =a \tan(\theta)$. After that, apply $\tan(\theta)=D/x$ to get to the final equation, that is $n\lambda = \frac{ax}{D}$.
 </p>
-<img src="http://www.phymath.com/assets/img/ax over D diagram.png" />
+<img src="https://phymath.com/assets/img/ax over D diagram.png" />
             <!-- End Main Content -->
           </div>
           <!-- End Main Column -->

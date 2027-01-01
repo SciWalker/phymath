@@ -1,7 +1,15 @@
 DirectoryIndex home.php
-RewriteEngine Off 
-RewriteCond %{SERVER_PORT} 80 
-RewriteRule ^(.*)$ https://www.phymath.com/$1 [R,L]
+RewriteEngine On
+
+# Leave certificate validation requests alone.
+RewriteRule ^\.well-known/ - [L]
+
+# One host: send www, and any plain HTTP request, to https://phymath.com
+RewriteCond %{HTTP_HOST} ^www\.phymath\.com(:\d+)?$ [NC,OR]
+RewriteCond %{SERVER_PORT} =80
+RewriteCond %{HTTP_HOST} ^(www\.)?phymath\.com(:\d+)?$ [NC]
+RewriteRule ^(.*)$ https://phymath.com/$1 [R=301,L]
+
 # Resolve .php file for extensionless php urls
-RewriteCond %{REQUEST_FILENAME}\.php -f
-RewriteRule ^/?(.*)$ /$1.php [L]
+RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+RewriteRule ^(.*[^/])$ /$1.php [L]

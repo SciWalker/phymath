@@ -7,9 +7,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
 	<!-- Title -->
 	<title>Physical Quantities and Units</title>
+	<meta name="description" content="An introduction to physical quantities, the International System of Units (SI) and unit prefixes.">
+	<link rel="canonical" href="https://phymath.com/physical%20quantities%20and%20units.php">
 	<!-- Meta -->
 	
-	<meta name="description" content="Physical quantities and units">
 	<meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -52,6 +53,7 @@
 table, th, td {<br />    border: 1px solid black;<br />}<br /></style>
 
 <span style="font-weight: 400;"><span style="font-weight: 400;"><span style="font-weight: 400;">
+<h1>Physical Quantities and Units</h1>
 <h2>Introduction</h2>
 Alice heard from Carmen that alcohol is cooler than water. She wants to verify that statement, therefore, she decided to carry out an experiment.</span></span></span>She prepared a glass of water and a glass of alcohol on the table and touched them by her hands to determine how much the alcohol is cooler than water. After this simple experiment, she told Carmen that alcohol indeed feels colder than the water, but that's only because alcohol evaporates faster than water. These two liquids should have the same degree of 'coldness' according to Alice, but Carmen insisted that alcohol is indeed colder than water because it 'feels' that way.Now, suppose that you were Alice, how would you resolve this problem?You probably have figured out that to reach a conclusion, we need a physical quantity called "temperature" and an apparatus to measure the temperature, which is the thermometer. Otherwise, this question can be discussed in endless subjective ways without reaching a consensus from everyone.
 

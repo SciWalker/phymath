@@ -5,7 +5,8 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Simulation - Encryptions</title>
+  <title>Stereographic Projection of the Hopf Fibration</title>
+  <link rel="canonical" href="https://phymath.com/Mathematics%20Articles/2019/Hopf%20Fibration%20-%20stereographic%20projection.php">
   <!-- Meta -->
   
   <meta name="description" content="simulation, encryptions">
@@ -51,7 +52,7 @@ table, th, td {
 }
 </style>
 </header>
-<h1>Simulation - Encryption</h1>
+<h1>Stereographic Projection of the Hopf Fibration</h1>
 
 
 <p>Stereographic projection is a projection from the south pole of $S^3$ to the equatorial three-dimensional hyperplane, the result is a family of nested, coaxial, concentric tori as shown in figure below.</p>

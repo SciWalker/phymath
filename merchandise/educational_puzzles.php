@@ -6,9 +6,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Educational Puzzles</title>
+  <meta name="description" content="A selection of puzzles and toys that encourage children to explore logic, programming and building.">
+  <link rel="canonical" href="https://phymath.com/merchandise/educational_puzzles.php">
   <!-- Meta -->
   
-  <meta name="description" content="Educational Puzzles">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

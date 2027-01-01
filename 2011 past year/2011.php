@@ -1,11 +1,13 @@
 <html>
 <head>
-<title>2011 Past Year Papers</title>
+<title>2011 CIE A Level Physics Past Year Papers</title>
+<meta name="description" content="Cambridge International A Level Physics (9702) past papers from 2011, with links to the available question papers, mark schemes and examiner reports.">
+<link rel="canonical" href="https://phymath.com/2011%20past%20year/2011.php">
 <link href="http://phymath.com/layout.css" rel="stylesheet"/>
 </head>
 <?php include("/home/sciwalker/public_html/header.html");?>
 <body>
-<h3>2011 Past Year Papers</h3>
+<h1>2011 Past Year Papers</h1>
 <p><a href="https://drive.google.com/file/d/1F9OK2HeJxiIgK64p9ak4TOGKrCaRmj6i/edit">9702_s11_er.pdf</a></p>
 <p><a href="https://drive.google.com/file/d/1kylGKMjwYT7kSTO7bw5msO0_G6jA_b5t/edit">9702_s11_gt.pdf</a></p>
 <p><a href="https://drive.google.com/file/d/1BwYaqSLTzqmmKUKl1sTFJCJSWh1lF-H3/edit">9702_w11_er.pdf</a></p>

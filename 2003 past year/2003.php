@@ -1,11 +1,13 @@
 <html>
 <head>
-<title>2003 Past Years</title>
+<title>2003 CIE A Level Physics Past Year Papers</title>
+<meta name="description" content="Cambridge International A Level Physics (9702) past papers from 2003, with links to the available question papers, mark schemes and examiner reports.">
+<link rel="canonical" href="https://phymath.com/2003%20past%20year/2003.php">
 <link href="http://phymath.com/layout.css" rel="stylesheet"/>
 </head>
 <?php include("/home/sciwalker/public_html/header.html");?>
 <body>
-<h3>2003 Past Year Papers</h3>
+<h1>2003 Past Year Papers</h1>
 <p> <a href="https://drive.google.com/file/d/1sgBC3obAoB8BxusY8czl3DEl41r9FCNX/edit">9702_s03_er</a></p>
 <p><a href="https://drive.google.com/file/d/1jddJ-aXXqFoxf-ucQ0xNR3K2UOG9JxHZ/edit">9702_s03_ir_3</a></p>
 <p><a href="https://drive.google.com/file/d/1Xvyv0oEuYcX_quTOj8ehktEnUVBDgjHx/edit">9702_s03_ir_5</a></p>

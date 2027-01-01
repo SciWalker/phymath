@@ -1,11 +1,13 @@
 <html>
 <head>
-<title>2014 Past Year Papers</title>
+<title>2014 CIE A Level Physics Past Year Papers</title>
+<meta name="description" content="Cambridge International A Level Physics (9702) past papers from 2014, with links to the available question papers, mark schemes and examiner reports.">
+<link rel="canonical" href="https://phymath.com/2014%20past%20year/2014.php">
 <link href="http://phymath.com/layout.css" rel="stylesheet"/>
 </head>
 <?php include("/home/sciwalker/public_html/header.html");?>
 <body>
-<h3>2014 Past Year Papers</h3>
+<h1>2014 Past Year Papers</h1>
 <p><a href="https://drive.google.com/file/d/1zC4gaxNRmcd3BXXGjgH8wDpajLW25RAw/edit">9702_s14_er.pdf</a></p>
 <p><a href="https://drive.google.com/file/d/1uwcX_3KvEaXg5J-R81I_Yyi9VwJ5Bz0i/edit">9702_s14_gt.pdf</a></p>
 <p><a href="https://drive.google.com/file/d/1-L9VLKa_ZS24_cFFa4dl6RQoJtRaoAVu/edit">9702_w14_er.pdf</a></p>

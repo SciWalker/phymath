@@ -22,7 +22,7 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 ?>
 <div class="mode-links" role="group" aria-label="Choose experiment">
 <?php foreach ($modes as $key=>$info): ?>
-<a href="?page=momentum&amp;mode=<?=$key?>" <?=$key===$mode?'aria-current="page"':''?>><?=$info[0]?></a>
+<a href="<?=destination('momentum')?>?mode=<?=$key?>" <?=$key===$mode?'aria-current="page"':''?>><?=$info[0]?></a>
 <?php endforeach;?>
 </div>
 <p class="lead"><?=$question?></p>
@@ -112,7 +112,7 @@ if(!is_string($mode) || !isset($modes[$mode])) $mode='collision';
 </article>
 <aside class="panel"><small>Your settings</small><h2>Predict the result</h2>
 <p id="challenge"></p><details id="solution"><summary>Show the calculation</summary><p id="answer"></p></details>
-<a class="row" href="?page=lesson">Linear momentum lesson →</a>
+<a class="row" href="<?=destination('lesson')?>">Linear momentum lesson →</a>
 <a class="row" href="/Quiz.php?start=skater">Try the spinning skater quiz →</a></aside>
 </div>
 <script defer src="<?=PHYMATH_ASSETS?>mechanics.js?v=2"></script>

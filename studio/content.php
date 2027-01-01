@@ -8,14 +8,14 @@ if (isset($library[$page])): ?>
 <?php links($library[$page]); ?>
 </div>
 <aside><h2>Keep exploring</h2>
-<?php links(['All topics'=>'/?page=learn','Simulations'=>'/?page=labs','A-Level papers'=>'/?page=papers']); ?>
+<?php links(['All topics'=>destination('learn'),'Simulations'=>destination('labs'),'A-Level papers'=>destination('papers')]); ?>
 </aside></div>
 <?php elseif ($page==='about'): ?>
 <div class="reading-grid">
 <article>
 <p class="lead">PhyMath is a place to explore physics and mathematics by changing one thing at a time and watching what happens.</p>
 <p>What happens when two balls collide? Start with a prediction, change a mass in the simulation and compare the result with the equations. Each step gives you a different way to understand the same idea.</p>
-<a class="btn" href="/?page=momentum">Try the collision experiment →</a>
+<a class="btn" href="<?=destination('momentum')?>">Try the collision experiment →</a>
 <h2>Who makes PhyMath?</h2>
 <p>Elijah Wong and his collaborators write the articles and build the simulations, tutorials and quizzes. Elijah trained in physics and brings his interests in programming, philosophy and theology to his work.</p>
 <p>Students can use the site to prepare for exams. Teachers can use the interactive models to demonstrate an idea in class.</p>

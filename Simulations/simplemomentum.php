@@ -3,8 +3,9 @@
 <head>
   <!-- Title -->
   <title>Collision Simulations</title>
+  <meta name="description" content="Set the speeds and masses of two objects, launch them and watch the collision.">
+  <link rel="canonical" href="https://phymath.com/Simulations/simplemomentum.php">
   <!-- Meta -->
-  <meta name="description" content="Simulations of Collision and Momentum">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

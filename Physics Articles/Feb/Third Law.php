@@ -5,22 +5,23 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Hopf Fibration - Stereographic Projection</title>
+  <title>Common Misconceptions About Newton&#8217;s Third Law</title>
+  <meta name="description" content="Two common misconceptions about Newton&#8217;s third law: that the paired forces act on the same object, and that the action causes the reaction.">
+  <link rel="canonical" href="https://phymath.com/Physics%20Articles/Feb/Third%20Law.php">
   <!-- Meta -->
   
-  <meta name="description" content="Hopf Fibration, One Qubit, Stereographic Projection, Three-sphere">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
   <link href="favicon.html" rel="shortcut icon">
   <!-- Bootstrap Core CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/bootstrap.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/bootstrap.css" rel="stylesheet">
   <!-- Template CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/animate.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/font-awesome.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/nexus.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/responsive.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/custom.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/animate.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/font-awesome.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/nexus.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/responsive.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/custom.css" rel="stylesheet">
   <!-- Google Fonts-->
   <link href="https://fonts.googleapis.com/css?family=Lato:400,300" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css">

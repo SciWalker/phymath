@@ -57,6 +57,6 @@
 <?php endif; ?>
 </article>
 <aside><h2>Continue learning</h2>
-<?php links($page==='moon'?['Orbital gravity'=>'/?page=gravity','Physics notes'=>'/lecture_notes/notes.php','Physics articles'=>destination('physics')]:['Hopf fibration'=>'/?page=hopf','Mathematics articles'=>destination('maths')]);?>
+<?php links($page==='moon'?['Orbital gravity'=>destination('gravity'),'Physics notes'=>'/lecture_notes/notes.php','Physics articles'=>destination('physics')]:['Hopf fibration'=>destination('hopf'),'Mathematics articles'=>destination('maths')]);?>
 </aside></div>
 <script defer src="/studio/reading.js"></script>

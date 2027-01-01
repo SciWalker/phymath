@@ -68,8 +68,8 @@ $controls=[
     <small>Try this</small><h2>Double the pressure</h2>
     <p>Start at 300 K with 50 particles and full volume. Find three different ways to double the pressure, changing just one setting each time.</p>
     <details><summary>Check your answer</summary><p>Try 600 K, 100 particles or 50% volume. Only the temperature change increases the predicted RMS speed.</p></details>
-    <a class="row" href="?page=momentum">Explore one collision →</a>
-    <a class="row" href="?page=labs">All simulations →</a>
+    <a class="row" href="<?=destination('momentum')?>">Explore one collision →</a>
+    <a class="row" href="<?=destination('labs')?>">All simulations →</a>
   </aside>
 </div>
 <script defer src="<?=PHYMATH_ASSETS?>gas-model.js"></script>

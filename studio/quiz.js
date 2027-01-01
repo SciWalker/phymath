@@ -15,7 +15,7 @@
       hint: "Watch the satellite’s shadow projected perpendicularly onto the tunnel. How does its acceleration depend on its position?",
       why: "Inside the planet, only the mass closer to the centre than you are contributes to the net pull. That mass scales as r³, so the acceleration scales as r. Along the tunnel, your acceleration is −GMx/R³. The satellite’s projected motion obeys the same equation and starts at the same position with zero speed along that axis. You follow its shadow all the way across.",
       caption: "One planet, two routes",
-      lab: ["gravity", "Explore orbital gravity"],
+      lab: ["/orbital-gravity", "Explore orbital gravity"],
     },
     {
       id: "sail",
@@ -31,7 +31,7 @@
       hint: "Draw the momentum of the light before and after it hits each sail.",
       why: "The incoming pulse carries momentum E/c. Absorption takes that to zero. Reflection takes it to −E/c, a change twice as large. The sail receives the opposite change. The absorber keeps more energy, yet the mirror gets the bigger push.",
       caption: "Equal pulses · different surfaces",
-      lab: ["momentum", "Try collisions and rebounds"],
+      lab: ["/conservation-of-momentum", "Try collisions and rebounds"],
     },
     {
       id: "coin",
@@ -80,7 +80,7 @@
       hint: "Try writing kinetic energy using angular momentum L and moment of inertia I instead of angular speed.",
       why: "Angular momentum L = Iω stays fixed, so she spins twice as fast. Her rotational energy is ½Iω² = L²/(2I). Halving I doubles that energy. Her muscles do work pulling her arms inward, converting chemical energy into motion.",
       caption: "Arms out → arms in",
-      lab: ["momentum&mode=skater", "Try the ice skater"],
+      lab: ["/conservation-of-momentum?mode=skater", "Try the ice skater"],
     },
     {
       id: "orbit",
@@ -96,7 +96,7 @@
       hint: "The period depends on the semi-major axis of the new orbit. Which burn lowers your orbital energy?",
       why: "Braking drops the far side of your orbit and reduces its semi-major axis a. By Kepler’s law, T² is proportional to a³. You initially slow down but complete each lap sooner. A later burn is needed to match your friend’s orbit and speed.",
       caption: "Same orbit · a small gap",
-      lab: ["gravity", "Experiment with launch speed"],
+      lab: ["/orbital-gravity", "Experiment with launch speed"],
     },
     {
       id: "gas",
@@ -112,7 +112,7 @@
       hint: "What is the external pressure the gas has to push against? Can heat cross the walls?",
       why: "Expansion into a vacuum does no work on the surroundings. The insulation keeps heat transfer at zero. The internal energy therefore stays fixed, and for an ideal gas it depends only on temperature at fixed particle number. The volume doubles and pressure halves. A moving piston pushing against a load would change the energy balance.",
       caption: "Insulated tank · gas beside vacuum",
-      lab: ["gas", "Explore gas motion"],
+      lab: ["/gas-molecules", "Explore gas motion"],
     },
     {
       id: "roll",
@@ -341,7 +341,7 @@
         by("reason").textContent = q.why;
         by("experiment").hidden = !q.lab;
         if (q.lab) {
-          by("experiment").href = "/?page=" + q.lab[0];
+          by("experiment").href = q.lab[0];
           by("experiment").textContent = q.lab[1] + " ↗";
         }
         by("next").textContent =

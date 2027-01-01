@@ -8,10 +8,11 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
 
   <!-- Title -->
-  <title>Conservation of Momentum</title>
+  <title>Kinematic Equations</title>
+  <meta name="description" content="Learn the kinematic equations for motion with constant acceleration, what each quantity means and how the equations are derived.">
+  <link rel="canonical" href="https://phymath.com/kinematic%20equations.php">
   <!-- Meta -->
   
-  <meta name="description" content="Privacy Policy">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -49,7 +50,6 @@
     }
   });
   </script><script type="text/javascript" src="/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<title>Kinematic Equations</title>
 
 <h1 style= "text-align: center;">Kinematic Equations</h1>
 <p class="article">

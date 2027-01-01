@@ -5,10 +5,11 @@
 <!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
-  <title>Visual QR</title>
+  <title>MobileNet Object Recognition</title>
+  <meta name="description" content="Upload an image and identify what is in it with the MobileNet model, running in your browser with TensorFlow.js.">
+  <link rel="canonical" href="https://phymath.com/tech/tensorflow/object_recognition_mobilenet.php">
   <!-- Meta -->
   
-  <meta name="description" content="Object Recognition">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -37,6 +38,7 @@
           <!-- Main Column -->
           <div class="col-md-9">
             <!-- Main Content -->
+<h1>MobileNet Object Recognition</h1>
 
 
 

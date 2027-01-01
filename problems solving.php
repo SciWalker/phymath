@@ -7,9 +7,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Problems Solving</title>
+  <meta name="description" content="Worked solutions to selected Cambridge International A Level Physics (9702) multiple-choice questions.">
+  <link rel="canonical" href="https://phymath.com/problems%20solving.php">
   <!-- Meta -->
   
-  <meta name="description" content="Problems and Questions Solving for physics, mathematics">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

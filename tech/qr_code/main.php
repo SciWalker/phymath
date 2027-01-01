@@ -1,4 +1,7 @@
 <head>
+<title>PhyMath QR Code Generator</title>
+<meta name="description" content="Make a static QR code for any web address in the colour you choose, with no tracking or analytics.">
+<link rel="canonical" href="https://phymath.com/tech/qr_code/main.php">
 <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
      </head>
@@ -26,7 +29,7 @@
 </div>
 <p class="text-l text-center mb-4">For more advanced QR code generation, please visit my rapidAPI page</p>
 
-<h1 class="text-xl font-bold text-center mb-4">
+<p class="text-xl font-bold text-center mb-4">
   <a href="https://rapidapi.com/elijahwongww/api/milesridge-qr1" target="_blank">https://rapidapi.com/elijahwongww/api/milesridge-qr1</a>
 </h1>
 

@@ -6,6 +6,8 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>List of Simulations</title>
+  <meta name="description" content="A list of interactive simulations on PhyMath, covering momentum, gravity, gases, the Hopf fibration, genetic algorithms and object detection.">
+  <link rel="canonical" href="https://phymath.com/Simulations.php">
   <!-- Meta -->
   <script src="https://js.stripe.com/v3/"></script>
 
@@ -15,7 +17,6 @@ publishable-key="pk_live_51LOHCQE6woLWOq8PNwhvnvh5VknLnow1ybGwRiWBXE4i4lnl2QC01G
 </stripe-pricing-table>
 
 
-  <meta name="description" content="List of Simulations">
   <meta name="author" content="Elijah Wong Wen Wei">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
@@ -58,7 +59,7 @@ Physics and Math Simulations
 </p>
 <div class="row">
     <div class="col-md-4 mb-4">
-        <a href="/?page=momentum" class="text-decoration-none">
+        <a href="/conservation-of-momentum" class="text-decoration-none">
             <div class="card h-100 shadow-sm hover-shadow">
                 <img src="assets/img/thumbsgallery/momentum-simulation.png" class="card-img-top" alt="Momentum and Collision Simulation">
                 <div class="card-body">
@@ -70,7 +71,7 @@ Physics and Math Simulations
     </div>
     
     <div class="col-md-4 mb-4">
-        <a href="/?page=hopf" class="text-decoration-none">
+        <a href="/hopf-fibration" class="text-decoration-none">
             <div class="card h-100 shadow-sm hover-shadow">
                 <img src="assets/img/thumbsgallery/hopf.png" class="card-img-top" alt="Hopf fibration">
                 <div class="card-body">
@@ -120,7 +121,7 @@ Physics and Math Simulations
     </div>
     
     <div class="col-md-4 mb-4">
-        <a href="/?page=gas" class="text-decoration-none">
+        <a href="/gas-molecules" class="text-decoration-none">
             <div class="card h-100 shadow-sm hover-shadow">
                 <img src="assets/img/thumbsgallery/gas simulation.png" class="card-img-top" alt="Gas Simulation">
                 <div class="card-body">

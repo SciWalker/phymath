@@ -11,9 +11,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Physics Quiz (IGCSE Level)</title>
+  <meta name="description" content="A multiple-choice physics quiz for IGCSE, O Level and SPM students.">
+  <link rel="canonical" href="https://phymath.com/spm_physics_set1.php">
   <!-- Meta -->
   
-  <meta name="description" content="Physics quiz that is suitable for IGCSE/SPM/O level standards">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

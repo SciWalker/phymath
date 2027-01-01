@@ -7,21 +7,22 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>Change of the Equilibrium Position of a Pivoted Wooden Strip When a Horizontal Force is Applied</title>
+  <meta name="description" content="Derivation for an A Level Physics practical: how a horizontal force changes the equilibrium position of a pivoted wooden strip.">
+  <link rel="canonical" href="https://phymath.com/Change%20of%20the%20Equilibrium%20Position%20of%20a%20Pivoted%20Wooden%20Strip%20When%20a%20Horizontal%20Force%20is%20Applied.php">
   <!-- Meta -->
   
-  <meta name="description" content="Change of the Equilibrium Position of a Pivoted Wooden Strip When a Horizontal Force is Applied">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->
   <link href="favicon.html" rel="shortcut icon">
   <!-- Bootstrap Core CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/bootstrap.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/bootstrap.css" rel="stylesheet">
   <!-- Template CSS -->
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/animate.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/font-awesome.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/nexus.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/responsive.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://www.phymath.com/assets/css/custom.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/animate.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/font-awesome.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/nexus.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/responsive.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://phymath.com/assets/css/custom.css" rel="stylesheet">
   <!-- Google Fonts-->
   <link href="https://fonts.googleapis.com/css?family=Lato:400,300" rel="stylesheet" type="text/css">
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300" rel="stylesheet" type="text/css">
@@ -48,7 +49,7 @@
   </script><script type="text/javascript" src="/MathJax/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script> 
 
 </header>
-<h2>Change of The Equilibrium Position of a Pivoted Wooden Strip</h2>
+<h1>Change of the Equilibrium Position of a Pivoted Wooden Strip</h1>
 <p>
 Let's explore the significance and applications of this experiment in real-life scenarios related to the concept of torque, which plays a crucial role in rotational motion, stability, and balance of objects. Understanding torque is essential for advanced applications in modern machines and technology. It plays a crucial role in robotics and robotic arms, industrial machinery like CNC mills and lathes, electric vehicles (EVs), wind turbines, aerospace engineering for aircraft control surfaces, 3D printing, robotics exoskeletons, space exploration, CNC machining, and electric power generation in turbines and generators. Precise control of torque allows for precise movements, efficient power generation, stable flight, accurate manufacturing, and enhanced performance, pushing the boundaries of technology and innovation.
 </p>
@@ -63,11 +64,11 @@ Deriving the formula also serves another essential purpose: validating the exper
 
 Our next formula derivation is from a year 2011 question(<a href="https://drive.google.com/file/d/1ITF6eGt9szsUXpgDyOWc4f63b2BvP74n">9702_s11_qp_32.pdf</a>). The derivation of this example would again require the knowledge of moment (torque). Here is the excerpt of the diagram from the past year,
 <br>
-<a href="http://www.phymath.com/Fig-ruler.PNG"><img src="http://www.phymath.com/Fig-ruler.PNG" class="img" align="middle" /></a>
+<a href="https://phymath.com/Fig-ruler.PNG"><img src="https://phymath.com/Fig-ruler.PNG" class="img" align="middle" /></a>
 <br>
 and the formula.
 <br>
-<a href="http://www.phymath.com/formula.PNG"><img src="http://www.phymath.com/formula.PNG" class="img" /></a>
+<a href="https://phymath.com/formula.PNG"><img src="https://phymath.com/formula.PNG" class="img" /></a>
 <h2>Derivation</h2>
 The wooden strip is held stationary by three forces, namely the weight of the wooden strip, the horizontal force acted by the string due to the slotted masses, and the contact force exerted by the nail at the top of the strip. There is a rotational equilibrium whereby all the moments exerted by the three forces were balanced in the anticlockwise and the clockwise directions.
 

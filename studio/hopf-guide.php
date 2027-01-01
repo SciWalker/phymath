@@ -1,7 +1,7 @@
 <?php if (!defined('PHYMATH_ASSETS')) exit; ?>
 <section id="circles">
   <h2>How can two circles link without meeting?</h2>
-  <p>Start with <a href="?page=hopf&amp;example=pair#viewer">Linked pair</a>. Follow one colour all the way around. At a crossing, the two strands appear at the same place on your screen, but one passes behind the other. Turn the model to see the gap. Imagine making both loops from wire. You could slide them around, but you could never pull them apart without cutting one.</p>
+  <p>Start with <a href="<?=destination('hopf')?>?example=pair#viewer">Linked pair</a>. Follow one colour all the way around. At a crossing, the two strands appear at the same place on your screen, but one passes behind the other. Turn the model to see the gap. Imagine making both loops from wire. You could slide them around, but you could never pull them apart without cutting one.</p>
   <p>In the classic Hopf fibration, <strong>every pair of distinct fibres links once</strong>. The surprising part is that every point of the space belongs to exactly one such circle. To describe that space, start with a familiar sphere.</p>
   <dl class="dimensions">
     <dt>S¹</dt><dd>A circle. Two coordinates satisfy x² + y² = 1. One angle locates a point.</dd>
@@ -57,10 +57,10 @@
 </section>
 <section id="tori">
   <h2>Where do the nested tori come from?</h2>
-  <p>In <a href="?page=hopf&amp;example=classic#viewer">Hopf torus</a>, the angle α sets the arrow lengths to cos α and sin α. The identity cos² α + sin² α = 1 keeps the pair on S³. Choose a relative phase φ and trace one fibre by varying t.</p>
+  <p>In <a href="<?=destination('hopf')?>?example=classic#viewer">Hopf torus</a>, the angle α sets the arrow lengths to cos α and sin α. The identity cos² α + sin² α = 1 keeps the pair on S³. Choose a relative phase φ and trace one fibre by varying t.</p>
   <div class="equation">z₁ = cos α · e<sup>it</sup><br>z₂ = sin α · e<sup>i(t + φ)</sup></div>
   <p>The image on S² has longitude φ and polar angle 2α measured from the north pole. Holding α fixed and varying φ gives a latitude circle on S². Take <em>all</em> its fibres together in S³ and you get a torus. Its projected slanting circles are called <strong>Villarceau circles</strong>.</p>
-  <p>Try <a href="?page=hopf&amp;example=shells#viewer">Nested tori</a>. Each layer uses a different α. Increasing <strong>Fibres</strong> samples more curves. Increasing <strong>Layers</strong> spreads the same total among more tori. <strong>Highlight one fibre</strong> picks out the first curve on the outermost layer. The entire fibration has infinitely many fibres.</p>
+  <p>Try <a href="<?=destination('hopf')?>?example=shells#viewer">Nested tori</a>. Each layer uses a different α. Increasing <strong>Fibres</strong> samples more curves. Increasing <strong>Layers</strong> spreads the same total among more tori. <strong>Highlight one fibre</strong> picks out the first curve on the outermost layer. The entire fibration has infinitely many fibres.</p>
   <details><summary>Derive the hole size shown above</summary>
     <p>Let r be the distance from the vertical axis and h the height after projection. With s = t + φ, the formulas give r = cos α / (1 − sin α sin s) and h = sin α cos s / (1 − sin α sin s). Eliminating s gives</p>
     <div class="equation">(r − sec α)² + h² = tan² α.</div>
@@ -129,8 +129,8 @@
     <dt>(1, 1)</dt><dd>Classic Hopf. Every curve is a circle, and any two link once.</dd>
     <dt>(1, −1)</dt><dd>Mirror Hopf. Reversing the second rotation reverses the handedness of the linking.</dd>
     <dt>(1, 2)</dt><dd>Each regular orbit is an unknot. Two regular orbits link twice.</dd>
-    <dt>(2, 3)</dt><dd><a href="?page=hopf&amp;example=knot#viewer">Trefoil</a>. A single strand already forms a knot.</dd>
-    <dt>(3, 5)</dt><dd><a href="?page=hopf&amp;example=weave#viewer">Fivefold weave</a>. Follow a single strand as it winds three times around the hole and five times around the tube.</dd>
+    <dt>(2, 3)</dt><dd><a href="<?=destination('hopf')?>?example=knot#viewer">Trefoil</a>. A single strand already forms a knot.</dd>
+    <dt>(3, 5)</dt><dd><a href="<?=destination('hopf')?>?example=weave#viewer">Fivefold weave</a>. Follow a single strand as it winds three times around the hole and five times around the tube.</dd>
   </dl>
   <p>The weighted examples are <strong>Seifert fibrations</strong>. Where one amplitude vanishes, the other can return early if its winding has magnitude greater than one. These exceptional orbits are outside the slider range. Only the (1, 1) motion represents a common phase in the qubit coordinates above.</p>
 </section>

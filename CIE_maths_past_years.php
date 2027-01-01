@@ -11,9 +11,10 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
   <!-- Title -->
   <title>CIE Mathematics Past Years</title>
+  <meta name="description" content="Cambridge International A Level Mathematics (9709) past papers, listed by year.">
+  <link rel="canonical" href="https://phymath.com/CIE_maths_past_years.php">
   <!-- Meta -->
   
-  <meta name="description" content="Physics quiz that is suitable for IGCSE/SPM/O level standards">
   <meta name="author" content="Elijah Wong">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
   <!-- Favicon -->

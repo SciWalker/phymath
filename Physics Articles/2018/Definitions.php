@@ -1,3 +1,6 @@
+<title>A Level Physics Definitions</title>
+<meta name="description" content="Short definitions of key A Level Physics terms, arranged by chapter.">
+<link rel="canonical" href="https://phymath.com/Physics%20Articles/2018/Definitions.php">
 <h1>Definitions</h1>
 <h2>Chapter 3: Dynamics</h2>
 <p>&bull; Newton's first law: A body will remain at its state of motion unless acted on by a resultant force.</p>
